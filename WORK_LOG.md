@@ -4,6 +4,45 @@
 
 ---
 
+## ▶ 再開ポイント（常に最新に更新すること）
+
+**最終更新：2026-11-28 22:10**
+
+### 前提（確定事項）
+- 公開URL：https://coffeemapnagano.github.io/coffeemapnagano/ （GitHub: coffeemapnagano/coffeemapnagano, main）
+- 現在の公開運用：GitHub の Web 画面から「Add files via upload」で手動アップロード（Jekyll + jekyll-sitemap）
+- **公開中サイトは古い版**（pourover.js なし＝ツール類未反映）。data.js は公開版と同一
+- ユーザー方針：全面リデザイン（モック承認制）／自動検知はしない（手動更新を楽にする）／全フェーズ実施
+- デザイン案の選択は**未回答**。暫定で「案A Editorial の配色・書体 ＋ 案B のタイル型エリアマップ」で実装を進め、
+  デザイントークン（CSS変数）で差し替え可能にする。**公開中のファイル（ルート直下の index.html 等）は承認まで触らない**
+
+### 新サイトの構成方針
+- `src/`（データ・テンプレート・CSS・JS）→ `node scripts/build.mjs` → `dist/`（静的HTML）
+- **npm 依存ゼロ**（Node 標準のみ）＝サプライチェーン攻撃対策
+- 店舗ごと `/shop/<id>/`、エリアごと `/area/<slug>/` を静的生成（SEO）、JSON-LD、sitemap.xml、robots.txt
+- 一覧はサーバー生成HTML＋JSは表示/非表示の切替のみ（innerHTML でデータを描画しない＝XSS面を最小化）
+- CSP は `<meta http-equiv>`（GitHub Pages はヘッダー設定不可）。外部は Google Fonts のみ許可
+- ツール（ウォーター/ドリップ）は既存ロジックを移植。Tailwind クラスは Tailwind 公式 standalone CLI で
+  **一度だけ事前コンパイルした静的CSS**を同梱（CDN廃止）
+- 旧URL `#shop-123` は新URL `shop/123/` へ転送
+- デプロイは GitHub Actions（push で build → Pages）。push はユーザーが行う（AIは push しない）
+
+### 進捗チェックリスト
+- [x] Phase 0：Git化・XSS対策・noopener・manifest修正（commit e63b6c8）
+- [x] デザインモック3案作成（承認待ち）
+- [ ] 新サイト基盤：データ移行（data.js → src/data/shops.json）・検証スクリプト
+- [ ] 新サイト基盤：ビルドスクリプト・ローカルサーバー
+- [ ] 全ページ実装（トップ／一覧／店舗／エリア／新着／About／Contact／Privacy／404）
+- [ ] ツール移植（ウォーター計算・ドリップレシピ）
+- [ ] SEO（JSON-LD・sitemap・robots・OGP画像・favicon）
+- [ ] PWA（Service Worker・manifest）
+- [ ] 手動更新ツール（ローカル管理画面 admin/、リンク切れチェック）
+- [ ] セキュリティ（CSP・依存ゼロ確認・GitHub設定手順書）
+- [ ] デプロイ用ワークフロー＆手順書
+- [ ] 総合テスト（CDP自動テスト）・スクリーンショット確認
+
+---
+
 ## [2026-09-22] ローディング画面停止・ボタン機能停止バグの修正
 
 ### 対応者
@@ -89,6 +128,44 @@ return `<button onclick="applyWcPreset(${p.mg},...)">...`;
 
 ### 次回の作業
 - ユーザーの回答（公開先・デザイン方針・APIキー取得可否・着手範囲）を受けて Phase 0 から着手予定
+
+### ユーザー回答（同日）
+- 公開先：**GitHub Pages**（→ HTTPヘッダーを設定できないため CSP は `<meta>` タグで実装する）
+- デザイン：**全面的に作り直す**（事前にモック確認）
+- 自動検知：**やらない**。手動更新を楽にする仕組みのみ
+- 着手範囲：**全フェーズを順番に最後まで**
+
+---
+
+## [2026-11-28] Phase 0：安全網づくり・緊急セキュリティ修正
+
+### 実施内容
+- プロジェクト専用 Git リポジトリを作成（ブランチ `main`）
+  - `d3444f9` 改修前の状態を保存（ベースライン）
+  - `e63b6c8` Phase0 修正
+  - ※ 親フォルダ `OneDrive/ドキュメント` にも空の .git があるが触っていない
+- `app.js`：`escapeHtml()` / `safeUrl()` を追加し、店名・エリア名・URL を innerHTML へ入れる前に必ず通すよう変更
+- `app.js`：外部リンク（地図/Instagram/ストア）に `rel="noopener noreferrer"` 付与
+- `app.js`：お気に入りの localStorage が壊れていてもクラッシュしないよう try-catch
+- `pourover.js`：`poEsc()` を追加し、ユーザー入力（ステップ名・メモ）をエスケープ
+- `manifest.json`：文字化けを修正（UTF-8で再作成、アイコン文字「珈」をURLエンコード）
+
+### 検証（Edge ヘッドレスを CDP で自動操作するテスト、全15項目合格）
+- ローダー解除 / 件数表示 / エリア→市区町村→検索結果 / 店舗詳細 / noopener 付与
+- キーワード検索 / お気に入り保存 / ランダム / メニュー / ウォーター計算 / ドリップ計算
+- XSS攻撃データ（`<img onerror>`・`javascript:` URL）を流し込んでも実行されないこと
+- テストスクリプト：会話アーティファクト `scratch/cdp.mjs`・`scratch/test_current_site.mjs`
+- 改修前スクリーンショット：`scratch/baseline/`
+
+---
+
+## [2026-11-28] 新デザインのモック3案を作成（承認待ち）
+- 案A Editorial（和モダン・雑誌風、現行に近い）
+- 案B Map-first（10エリアのタイル型マップが主役、アプリ風）
+- 案C Bold（ダーク基調・大きな英字タイポ・ベントーグリッド）
+- ファイル：会話アーティファクト `scratch/mockups/*.html` と各スクリーンショット、比較資料 `design_mockups.md`
+- 店名・件数は実データ（掲載市町村数 41 は data.js から算出）。NEWバッジ等は表示例と明記
+- 注意：「現在地から探す」「地図表示」には各店舗の座標が必要だが、現データは住所も "-" のため未対応
 
 ---
 
