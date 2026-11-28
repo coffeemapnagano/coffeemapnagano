@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>COFFEEMAP NAGANO | 長野で、コーヒーを。</title>
+    <meta name="description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅したインタラクティブマップ。あなたにぴったりの1杯が見つかります。">
+    <meta name="google-site-verification" content="usiyev1Tl8IkzSyeCunyQ0U3LcxUT0opfdeojCezvpk" />
+    <!-- OGP -->
+    <meta property="og:title" content="COFFEEMAP NAGANO | 長野で、コーヒーを。">
+    <meta property="og:description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅。あなたにぴったりの1杯が見つかります。">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="COFFEEMAP NAGANO | 長野で、コーヒーを。">
+    <meta name="twitter:description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅。">
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#43342E">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- ローダー用インラインスタイル (外部リソースに依存せず即座に適用) -->
+    <style>
+        #loader {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            background: #F9F8F4;
+            animation: _loaderOut 0.6s ease 3s forwards;
+        }
+        @keyframes _loaderOut {
+            to { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+    </style>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="relative min-h-screen">
+
+    <!-- ローディング画面 -->
+    <div id="loader">
+        <div class="text-center">
+            <h1 class="text-3xl serif tracking-widest mb-4 text-[#43342E] font-medium">COFFEEMAP</h1>
+            <p class="text-[11px] tracking-[0.4em] text-[#8D8075] uppercase eng-font font-semibold">Nagano Prefecture
+            </p>
+            <div class="mt-6 w-8 h-[1px] bg-[#43342E] mx-auto opacity-30"></div>
+        </div>
+    </div>
+    <!-- 安全弁: 後続スクリプトが失敗してもローダーを確実に消す -->
+    <script>
+        setTimeout(function(){
+            var l=document.getElementById('loader');
+            if(l&&l.style.display!=='none'){l.style.opacity='0';l.style.pointerEvents='none';setTimeout(function(){l.style.display='none'},600)}
+        },3000);
+    </script>
+
+    <!-- 固定ヘッダー -->
+    <header
+        class="fixed w-full top-0 left-0 z-40 bg-[#F9F8F4]/95 backdrop-blur-md border-b border-[#E6E2DD] shadow-sm transition-transform duration-300"
+        id="mainHeader">
+        <div class="container mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
+            <!-- ロゴ（クリックでトップへ） -->
+            <button onclick="goHome()" class="flex items-center gap-3 group">
+                <div
+                    class="w-8 h-8 border border-[#43342E] text-[#43342E] flex items-center justify-center rounded-full transition-colors group-hover:bg-[#43342E] group-hover:text-white">
+                    <span class="serif font-bold text-sm pb-0.5">珈</span>
+                </div>
+                <div class="flex flex-col items-start">
+                    <span
+                        class="text-base serif font-semibold tracking-widest text-[#43342E] leading-none mb-0.5">COFFEEMAP</span>
+                    <span
+                        class="text-[9px] tracking-[0.2em] text-[#8D8075] uppercase eng-font font-medium leading-none">NAGANO</span>
+                </div>
+            </button>
+
+            <!-- メニューボタン -->
+            <button onclick="openMenuModal()" class="p-2 -mr-2 text-[#43342E] btn-touch">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="relative w-full overflow-hidden">
+
+        <!-- HOME VIEW: 最初の画面（検索メイン） -->
+        <section id="view-home"
+            class="view-section active flex flex-col justify-center items-center min-h-[90vh] container mx-auto px-6">
+            <div class="w-full max-w-lg mx-auto text-center -mt-20">
+                <p class="text-[11px] tracking-[0.3em] text-[#6B8E23] uppercase font-bold eng-font mb-6 fade-in-up"
+                    style="animation-delay: 0.1s">Discover Your Cup</p>
+                <h1 class="text-4xl md:text-5xl serif font-medium text-[#43342E] leading-relaxed mb-6 fade-in-up"
+                    style="animation-delay: 0.2s">
+                    長野の<br class="md:hidden">珈琲と出会う。
+                </h1>
+                <!-- <p class="text-sm text-[#8D8075] leading-loose mb-12 fade-in-up font-sans" style="animation-delay: 0.3s">雄大な山々と清らかな水。信州の風土に根ざした、個性豊かなロースタリーとカフェの案内板。</p> -->
+
+                <!-- メインアクション -->
+                <div class="flex flex-col gap-4 fade-in-up" style="animation-delay: 0.4s">
+                    <button onclick="openCityModal()"
+                        class="btn-touch w-full py-5 bg-[#43342E] text-white rounded-sm shadow-lg flex items-center justify-center gap-3 group relative overflow-hidden">
+                        <span
+                            class="absolute inset-0 w-full h-full bg-white/5 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span class="serif text-base tracking-widest font-medium">エリアから探す</span>
+                    </button>
+
+                    <button onclick="searchRandom()"
+                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                        <span class="serif text-base tracking-widest font-medium">ランダムに出会う</span>
+                    </button>
+
+                    <a href="https://maps.app.goo.gl/Mbn54Tmyd5XvXhJRA" target="_blank" rel="noopener noreferrer"
+                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#6B8E23] hover:text-[#6B8E23] transition-colors no-underline">
+                        <i data-lucide="map" class="w-4 h-4"></i>
+                        <span class="serif text-base tracking-widest font-medium">Google Mapで全店舗を見る</span>
+                    </a>
+
+                    <button onclick="openToolsModal()"
+                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors">
+                        <i data-lucide="wrench" class="w-4 h-4"></i>
+                        <span class="serif text-base tracking-widest font-medium">お役立ちツール</span>
+                    </button>
+
+                    <button onclick="showFavorites()" id="favHomeBtn"
+                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors hidden">
+                        <i data-lucide="heart" class="w-4 h-4 text-[#E25555]"></i>
+                        <span class="serif text-base tracking-widest font-medium">お気に入り (<span
+                                id="favCountHome">0</span>)</span>
+                    </button>
+
+                    <!-- キーワード検索 -->
+                    <div class="relative mt-2">
+                        <input type="text" id="keywordInput" placeholder="検索..."
+                            class="w-full bg-transparent border-b border-[#D1CEC7] py-3 pl-8 pr-4 text-sm text-[#43342E] focus:outline-none focus:border-[#43342E] transition-colors placeholder-gray-400 serif text-center">
+                        <i data-lucide="search"
+                            class="absolute left-[calc(50%-80px)] md:left-[calc(50%-100px)] top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- フッター的要素 -->
+            <div class="absolute bottom-10 left-0 w-full text-center fade-in-up" style="animation-delay: 0.6s">
+                <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase eng-font">Total <span
+                        id="totalCountDisplay">0</span> Spots Listed</p>
+            </div>
+        </section>
+
+
+        <!-- LIST VIEW: 検索結果画面 -->
+        <section id="view-list" class="view-section container mx-auto px-6 md:px-12">
+            <!-- 検索条件ヘッダー -->
+            <div class="sticky top-0 bg-[#F9F8F4]/95 backdrop-blur z-20 pb-4 pt-2 mb-6 border-b border-[#E6E2DD]">
+                <div class="flex justify-between items-end mb-3">
+                    <div>
+                        <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase font-bold mb-1 eng-font">SEARCH
+                            RESULT</p>
+                        <h2 id="resultTitle" class="text-2xl serif text-[#43342E] font-medium tracking-wide">長野県全域</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="resultCount" class="text-xs text-[#8D8075] font-medium"></span>
+                        <button onclick="openCityModal()"
+                            class="text-xs text-[#6B8E23] border border-[#6B8E23] px-3 py-1.5 rounded-full hover:bg-[#6B8E23] hover:text-white transition-colors">
+                            条件変更
+                        </button>
+                    </div>
+                </div>
+                <!-- フィルターチップ -->
+                <div class="flex gap-2 flex-wrap">
+                    <button id="filterOnline" onclick="toggleFilter('online')" class="filter-chip">
+                        <i data-lucide="shopping-bag" class="w-3 h-3"></i> オンラインストアあり
+                    </button>
+                    <button id="filterFav" onclick="toggleFilter('fav')" class="filter-chip">
+                        <i data-lucide="heart" class="w-3 h-3"></i> お気に入り
+                    </button>
+                </div>
+            </div>
+
+            <!-- リスト -->
+            <div id="cafeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
+                <!-- JSで生成 -->
+            </div>
+
+            <!-- 結果なし -->
+            <div id="noResults"
+                class="hidden py-32 text-center bg-white border border-dashed border-[#D1CEC7] rounded-sm mt-8">
+                <i data-lucide="coffee" class="w-10 h-10 mx-auto text-[#D1CEC7] mb-6 opacity-50"></i>
+                <p class="serif text-lg text-[#8D8075] mb-2">条件に一致するカフェが見つかりませんでした。</p>
+                <button onclick="goHome()"
+                    class="text-xs font-bold text-[#6B8E23] border-b border-[#6B8E23] pb-1 mt-4 inline-block">トップに戻る</button>
+            </div>
+
+            <!-- フッター -->
+            <div class="site-footer">
+                <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase eng-font mb-1">Total <span
+                        id="totalCountFooter">0</span> Spots Listed</p>
+                <p class="text-[10px] text-[#8D8075] tracking-widest eng-font">&copy; 2025 COFFEEMAP NAGANO</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- スクロールトップボタン -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+
+    <!-- メニューモーダル (About/Contactへの導線) -->
+    <div id="menuModal"
+        class="fixed inset-0 z-[60] bg-[#2A2522]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center">
+        <div class="text-center">
+            <button onclick="closeMenuModal()"
+                class="absolute top-6 right-6 p-2 text-white/50 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+
+            <nav class="flex flex-col gap-8">
+                <button onclick="closeMenuModal(); goHome();"
+                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Home</button>
+                <button onclick="closeMenuModal(); openAboutModal();"
+                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">About</button>
+                <button onclick="closeMenuModal(); openContactModal();"
+                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Contact</button>
+                <button onclick="closeMenuModal(); openToolsModal();"
+                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Tools</button>
+                <button onclick="closeMenuModal(); openPrivacyModal();"
+                    class="serif text-xl text-white/60 font-medium hover:text-white transition-colors">Privacy
+                    Policy</button>
+            </nav>
+
+            <div class="mt-16">
+                <p class="text-[10px] text-white/30 tracking-widest eng-font">&copy; 2025 COFFEEMAP NAGANO. All Rights
+                    Reserved.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- エリア選択モーダル (スマホ最適化) -->
+    <div id="cityModal" class="fixed inset-0 z-[70] bg-[#FDFCF8] translate-y-full slide-over-modal flex flex-col">
+        <!-- ヘッダー -->
+        <div class="bg-white border-b border-[#E6E2DD] px-6 py-4 flex justify-between items-center flex-shrink-0">
+            <h3 class="serif text-lg font-bold text-[#43342E] tracking-widest" id="cityModalTitle">エリアを選択</h3>
+            <button onclick="closeCityModal()" class="p-2 -mr-2 text-gray-400 hover:text-[#43342E]">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- コンテンツ -->
+        <div class="flex-grow overflow-y-auto p-6 bg-[#FDFCF8] relative">
+
+            <!-- View 1: 広域エリア -->
+            <div id="regionView" class="w-full space-y-3">
+                <p class="text-xs text-[#8D8075] mb-4">探したい地域を選んでください</p>
+                <div id="regionButtonsContainer" class="grid grid-cols-1 gap-3">
+                    <!-- JS生成 -->
+                </div>
+            </div>
+
+            <!-- View 2: 市区町村 -->
+            <div id="cityView" class="w-full hidden">
+                <button onclick="showRegionView()"
+                    class="mb-6 flex items-center gap-2 text-xs text-[#8D8075] font-bold tracking-widest">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> BACK
+                </button>
+                <div id="cityListContainer" class="space-y-2">
+                    <!-- JS生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 詳細モーダル (デザイン調整) -->
+    <div id="detailModal"
+        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <div
+            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center shadow-sm">
+            <button onclick="closeModal()"
+                class="flex items-center gap-1 text-xs font-medium text-[#43342E] border border-[#E6E2DD] bg-white px-3 py-2 rounded-full">
+                <i data-lucide="arrow-left" class="w-3 h-3"></i>
+                <span>戻る</span>
+            </button>
+            <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">SHOP DETAIL</span>
+            <div class="w-10"></div> <!-- スペーサー -->
+        </div>
+        <div id="modalContent" class="flex-grow pb-32 px-6 pt-10 container mx-auto max-w-2xl">
+            <!-- JS生成 -->
+        </div>
+    </div>
+
+    <!-- About/Contact/Privacy モーダル (共通デザイン) -->
+    <div id="aboutModal"
+        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <div
+            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
+            <button onclick="closeAboutModal()" class="p-2 text-gray-500"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+        </div>
+        <div class="p-8 container mx-auto max-w-2xl text-center">
+            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8">長野の珈琲と、<br>豊かな時間を繋ぐ。</h2>
+            <div class="text-sm leading-loose text-justify text-[#3D3330] space-y-6">
+                <p>「COFFEEMAP NAGANO」は、長野県内に点在する魅力的なカフェやロースタリー、形態を問わずこだわりのコーヒーを提供する方々を紹介する案内板です。</p>
+                <p>雄大な山々に囲まれ、清らかな水が流れる長野県は、美味しいコーヒーを楽しむのに最適な場所。古民家を改装した落ち着きのあるカフェから、最新のスペシャルティコーヒーを提供するスタンドまで、多様なコーヒーカルチャーが根付いています。
+                </p>
+                <p>私は、一杯のコーヒーがもたらす豊かさを信じています。それは単なる飲み物ではなく、旅の目的であり、日常の休息であり、誰かと繋がるきっかけでもあります。このサイトを通じて、あなたにとっての「最高の一杯」や「お気に入りの場所」が見つかることを願っています。
+                </p>
+                <br>
+                <a href="https://note.com/mokusuru"
+                    class="inline-block border border-[#43342E] px-8 py-3 text-sm tracking-widest hover:bg-[#43342E] hover:text-white transition-colors">作成者：長野で楽しむ、コーヒーと日常。</a>
+                <div class="pt-8 mt-8 border-t border-[#E6E2DD]">
+                    <p class="text-right text-xs text-[#8D8075]">最終更新：2025年12月25日</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contactModal"
+        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <div
+            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
+            <button onclick="closeContactModal()" class="p-2 text-gray-500"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+        </div>
+        <div class="p-8 container mx-auto max-w-2xl text-center">
+            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8">Contact</h2>
+            <p class="text-sm mb-8">掲載のご依頼や修正につきましては、<br>下記よりお問い合わせください。</p>
+            <a href="mailto:coffeemapnagano@gmail.com"
+                class="inline-block border border-[#43342E] px-8 py-3 text-sm tracking-widest hover:bg-[#43342E] hover:text-white transition-colors">
+                SEND EMAIL
+            </a>
+        </div>
+    </div>
+
+    <div id="privacyModal"
+        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <div
+            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
+            <button onclick="closePrivacyModal()" class="p-2 text-gray-500"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+        </div>
+        <div class="p-8 container mx-auto max-w-2xl text-justify text-sm leading-loose">
+            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8 text-center">Privacy Policy</h2>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">1. 基本方針</h3>
+            <p>COFFEEMAP NAGANO（以下、「当サイト」）は、ユーザーの個人情報の重要性を認識し、その保護を徹底するために、以下のプライバシーポリシーを定めます。</p>
+            <br>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">2. 個人情報の収集</h3>
+            <p>当サイトでは、お問い合わせやサービスの利用に伴い、お名前、メールアドレス等の個人情報をご提供いただく場合があります。これらの情報は、ユーザーの同意なく第三者に開示・提供することはありません。</p>
+            <br>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">3. 個人情報の利用目的</h3>
+            <p>収集した個人情報は、以下の目的のために利用します。<br>・お問い合わせへの対応<br>・サイトの改善およびサービスの向上<br>・新着情報や更新情報の通知</p>
+            <br>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">4. Cookie（クッキー）の使用</h3>
+            <p>当サイトでは、アクセス解析や利便性向上のためにCookieを使用しています。Cookieはブラウザの設定により無効化することができますが、その場合、サイトの一部機能が利用できなくなる可能性があります。</p>
+            <br>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">5. アクセス解析ツール</h3>
+            <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。このデータは匿名で収集されており、個人を特定するものではありません。</p>
+            <br>
+            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">6. 免責事項</h3>
+            <p>当サイトに掲載されている情報の正確性には万全を期していますが、利用者が当サイトの情報を用いて行う一切の行為について、当サイトは責任を負いません。</p>
+            <div class="pt-8 mt-8 border-t border-[#E6E2DD]">
+                <p class="text-right text-xs text-[#8D8075]">制定日：2025年11月30日</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- カスタムウォーター計算モーダル -->
+    <div id="waterCalcModal" class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <!-- ヘッダー -->
+        <div class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center">
+            <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">CUSTOM WATER CALC</span>
+            <button onclick="closeWaterCalcModal()" class="p-2 text-gray-500"><i data-lucide="x" class="w-6 h-6"></i></button>
+        </div>
+        
+        <!-- コンテンツ -->
+        <div class="p-6 container mx-auto max-w-2xl space-y-8">
+            <!-- タイトル -->
+            <div class="text-center space-y-1">
+                <h2 class="text-2xl serif font-bold text-[#43342E]">カスタムウォーター計算</h2>
+                <p class="text-xs text-[#8D8075]">硬度GH(Mg/Ca)とアルカリ度KHを調整し、カスタムウォーターを作成。</p>
+            </div>
+            
+            <!-- プリセット -->
+            <div class="text-center">
+                <p class="text-[10px] tracking-[0.2em] text-[#8D8075] uppercase font-bold mb-3">Presets</p>
+                <div class="flex justify-center gap-3" id="wcPresets"></div>
+            </div>
+            
+            <!-- 入力セクション -->
+            <div class="bg-white p-6 rounded-sm border border-[#E6E2DD] space-y-8">
+                <!-- 総量 -->
+                <div>
+                    <div class="flex justify-between items-end mb-3">
+                        <label class="text-sm font-medium text-[#43342E] flex items-center gap-2">
+                            <i data-lucide="beaker" class="w-4 h-4 text-[#8D8075]"></i> 作成する総量
+                        </label>
+                        <div><span id="wcVolumeVal" class="text-2xl font-bold text-[#43342E]">1000</span><span class="text-xs text-[#8D8075] ml-1">ml</span></div>
+                    </div>
+                    <input type="range" id="wcVolume" min="100" max="5000" step="10" value="1000" class="tool-slider w-full" oninput="updateWaterCalc()">
+                    <div class="flex justify-between text-[10px] text-[#8D8075] mt-1"><span>100ml</span><span>2500ml</span><span>5000ml</span></div>
+                </div>
+                <div class="h-px bg-[#E6E2DD]"></div>
+                <!-- Mg -->
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span> Magnesium (Mg)
+                            </label>
+                            <p class="text-[10px] text-[#8D8075] pl-5">フルーティーさ、甘さ、酸味の明確化</p>
+                        </div>
+                        <div><span id="wcMgVal" class="text-2xl font-bold text-teal-800">68</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
+                    </div>
+                    <input type="range" id="wcMg" min="0" max="200" step="1" value="68" class="tool-slider tool-slider-teal w-full" oninput="updateWaterCalc()">
+                </div>
+                <!-- Ca -->
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Calcium (Ca)
+                            </label>
+                            <p class="text-[10px] text-[#8D8075] pl-5">ボディ感、クリーム感、質感の向上</p>
+                        </div>
+                        <div><span id="wcCaVal" class="text-2xl font-bold text-amber-800">0</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
+                    </div>
+                    <input type="range" id="wcCa" min="0" max="200" step="1" value="0" class="tool-slider tool-slider-amber w-full" oninput="updateWaterCalc()">
+                </div>
+                <!-- KH -->
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <div>
+                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Alkalinity (KH)
+                            </label>
+                            <p class="text-[10px] text-[#8D8075] pl-5">酸味の緩和、バッファー効果</p>
+                        </div>
+                        <div><span id="wcKhVal" class="text-2xl font-bold text-blue-800">40</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
+                    </div>
+                    <input type="range" id="wcKh" min="0" max="150" step="1" value="40" class="tool-slider tool-slider-blue w-full" oninput="updateWaterCalc()">
+                </div>
+            </div>
+            
+            <!-- 結果カード -->
+            <div class="bg-[#43342E] text-white p-6 rounded-sm relative overflow-hidden">
+                <h3 class="text-[10px] text-[#a8a29e] font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                    <span class="w-4 h-px bg-[#a8a29e]"></span> Recipe
+                </h3>
+                <div class="space-y-4" id="wcResults">
+                    <!-- JS生成 -->
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/10 text-center flex justify-between items-center text-[10px] text-[#a8a29e]">
+                    <span>TARGET: <span id="wcTargetLabel">1000</span>g</span>
+                    <span>Total GH:<span id="wcGhLabel">68</span> / KH:<span id="wcKhLabel2">40</span></span>
+                </div>
+            </div>
+            
+            <!-- 作成ステップ -->
+            <div class="bg-white p-6 rounded-sm border border-[#E6E2DD]">
+                <h4 class="font-medium text-[#43342E] mb-4 flex items-center gap-2 text-sm serif">
+                    <i data-lucide="coffee" class="w-4 h-4 text-[#8D8075]"></i> 作成ステップ
+                </h4>
+                <div id="wcSteps" class="space-y-3">
+                    <!-- JS生成 -->
+                </div>
+            </div>
+            
+            <!-- 原液レシピボタン -->
+            <button onclick="toggleWcGuide()" class="w-full py-4 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm flex items-center justify-center gap-2 hover:border-[#43342E] transition-colors">
+                <i data-lucide="info" class="w-4 h-4"></i>
+                <span class="text-sm font-medium">原液のレシピを見る</span>
+            </button>
+            
+            <!-- 原液レシピガイド (トグル) -->
+            <div id="wcGuide" class="hidden space-y-4">
+                <!-- Mg原液 -->
+                <div class="p-5 rounded-sm border border-teal-200 bg-teal-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xs font-bold">Mg</span>
+                        <h5 class="text-sm font-bold text-[#43342E]">マグネシウム原液</h5>
+                    </div>
+                    <div class="text-xs text-[#8D8075] space-y-2">
+                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">エプソムソルト</span></div>
+                        <div class="flex justify-between items-baseline border-t border-teal-100 pt-2">
+                            <span>配合</span>
+                            <div class="text-right"><span class="font-bold text-base text-teal-700">2.45g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Ca原液 -->
+                <div class="p-5 rounded-sm border border-amber-200 bg-amber-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">Ca</span>
+                        <h5 class="text-sm font-bold text-[#43342E]">カルシウム原液</h5>
+                    </div>
+                    <div class="text-xs text-[#8D8075] space-y-2">
+                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">塩化カルシウム(二水和物)</span></div>
+                        <div class="flex justify-between items-baseline border-t border-amber-100 pt-2">
+                            <span>配合</span>
+                            <div class="text-right"><span class="font-bold text-base text-amber-700">1.47g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
+                        </div>
+                        <p class="text-[10px] text-amber-700/60">※ 無水物の場合は1.11gを使用</p>
+                    </div>
+                </div>
+                <!-- KH原液 -->
+                <div class="p-5 rounded-sm border border-blue-200 bg-blue-50/30">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">KH</span>
+                        <h5 class="text-sm font-bold text-[#43342E]">アルカリ度原液</h5>
+                    </div>
+                    <div class="text-xs text-[#8D8075] space-y-2">
+                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">重曹 (炭酸水素ナトリウム)</span></div>
+                        <div class="flex justify-between items-baseline border-t border-blue-100 pt-2">
+                            <span>配合</span>
+                            <div class="text-right"><span class="font-bold text-base text-slate-600">1.68g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-[#8D8075] text-center">※ Barista Hustle様の情報を基に計算しています。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- お役立ちツールモーダル -->
+    <div id="toolsModal"
+        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <div
+            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
+            <button onclick="closeToolsModal()" class="p-2 text-gray-500"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+        </div>
+        <div class="p-8 container mx-auto max-w-2xl">
+            <p class="text-[11px] tracking-[0.3em] text-[#6B8E23] uppercase font-bold eng-font mb-4 text-center">Useful Tools</p>
+            <h2 class="text-2xl serif font-bold text-[#43342E] mb-3 text-center">お役立ちツール</h2>
+            <p class="text-sm text-[#8D8075] text-center mb-12 leading-relaxed">コーヒーをもっと楽しむための<br>便利なツールをご紹介します。</p>
+
+            <div class="space-y-6 max-w-md mx-auto">
+
+                <!-- Tool 1 -->
+                <button onclick="closeToolsModal(); setTimeout(()=>openWaterCalcModal(), 400);" 
+                    class="block w-full text-left p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
+                            <i data-lucide="droplets" class="w-5 h-5 text-[#6B8E23]"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">カスタムウォーター計算</h3>
+                            </div>
+                            <p class="text-xs text-[#8D8075] leading-relaxed">抽出に最適なカスタムウォーターの配合を計算できるツールです。</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Tool 2 -->
+                <button onclick="closeToolsModal(); setTimeout(()=>openPourOverModal(), 400);" 
+                    class="block w-full text-left p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
+                            <i data-lucide="flask-conical" class="w-5 h-5 text-[#6B8E23]"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">コーヒー抽出レシピ</h3>
+                            </div>
+                            <p class="text-xs text-[#8D8075] leading-relaxed">ハンドドリップの抽出レシピを組み立てられるツールです。</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Tool 3 -->
+                <a href="https://coffeemapnagano.github.io/coffee-monitor/" target="_blank" rel="noopener noreferrer"
+                    class="block p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group no-underline">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
+                            <i data-lucide="bell-ring" class="w-5 h-5 text-[#6B8E23]"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">オンラインストア更新チェック</h3>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-300 group-hover:text-[#43342E] flex-shrink-0"></i>
+                            </div>
+                            <p class="text-xs text-[#8D8075] leading-relaxed">全国のコーヒーショップのオンラインストア更新をチェックできます。</p>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ドリップレシピ計算モーダル -->
+    <div id="pourOverModal" class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
+        <!-- ヘッダー -->
+        <div class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">POUR-OVER CALC</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="poResetToDefault()" class="text-xs text-[#8D8075] bg-[#F0F5E4] px-3 py-1.5 rounded-full hover:bg-[#E6E2DD] transition-colors font-medium">デフォルトに戻す</button>
+                <button onclick="closePourOverModal()" class="p-2 text-gray-500"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+        </div>
+        <!-- コンテンツ -->
+        <div class="p-6 container mx-auto max-w-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl serif font-bold text-[#43342E]">ドリップレシピ計算</h2>
+                <p class="text-xs text-[#8D8075] mt-1">ハンドドリップの抽出レシピを組み立てて、タイマーで管理。</p>
+            </div>
+            <div id="poContent" class="space-y-6">
+                <!-- JS生成 -->
+            </div>
+        </div>
+        <!-- ステップ編集サブモーダル -->
+        <div id="poStepModal" class="hidden fixed inset-0 z-[90] bg-[#2A2522]/60 backdrop-blur-sm flex items-center justify-center p-4">
+            <div class="bg-[#FDFCF8] w-full max-w-sm rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+                <div class="bg-white p-4 border-b border-[#E6E2DD] flex justify-between items-center">
+                    <h3 class="font-bold text-[#43342E] serif">ステップの設定</h3>
+                    <button onclick="poCloseStepModal()" class="p-2 text-[#8D8075] hover:text-[#43342E]"><i data-lucide="x" class="w-5 h-5"></i></button>
+                </div>
+                <div id="poStepModalContent" class="p-6 overflow-y-auto"></div>
+                <div id="poStepModalFooter" class="bg-white p-4 border-t border-[#E6E2DD] flex gap-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script src="pourover.js"></script>
+</body>
+
+</html>
