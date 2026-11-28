@@ -2,6 +2,16 @@
    Pour-Over Calculator
    =========================================== */
 
+// ─── セキュリティ: ユーザー入力のHTMLエスケープ ───
+function poEsc(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // ─── Audio Engine ──────────────────────────
 class PourOverAudio {
     constructor() { this.ctx = null; }
@@ -126,9 +136,9 @@ function poRenderBuild() {
                             <div class="flex-1">
                                 <div class="flex items-center gap-2 mb-1">
                                     <span class="w-6 h-6 rounded-full bg-[#F0F5E4] text-[#8D8075] text-xs font-bold flex items-center justify-center">${i+1}</span>
-                                    <h4 class="font-bold text-[#43342E]">${step.name}</h4>
+                                    <h4 class="font-bold text-[#43342E]">${poEsc(step.name)}</h4>
                                 </div>
-                                <p class="text-xs text-[#8D8075] ml-8 truncate">${step.description || 'メモなし'}</p>
+                                <p class="text-xs text-[#8D8075] ml-8 truncate">${poEsc(step.description || 'メモなし')}</p>
                             </div>
                             <div class="text-right ml-4">
                                 <div class="text-sm font-bold text-[#6B8E23]">${step.water}ml <span class="text-[10px] text-[#8D8075] font-normal">(${endW}ml)</span></div>
@@ -234,8 +244,8 @@ function poRenderTimer() {
                 <p class="text-xs text-[#8D8075] mt-1">ドリッパーにお湯を注ぐ準備を...</p>
             ` : `
                 <p class="text-[10px] text-[#43342E] font-bold uppercase tracking-wider mb-2">Step ${poState.currentStepIndex + 1} / ${steps.length}</p>
-                <h2 class="text-xl serif font-bold text-[#43342E]">${activeStep?.name || ''}</h2>
-                <p class="text-xs text-[#8D8075] mt-1">${activeStep?.description || 'お湯を注いでください'}</p>
+                <h2 class="text-xl serif font-bold text-[#43342E]">${poEsc(activeStep?.name || '')}</h2>
+                <p class="text-xs text-[#8D8075] mt-1">${poEsc(activeStep?.description || 'お湯を注いでください')}</p>
             `}
         </div>
 
@@ -269,7 +279,7 @@ function poRenderTimer() {
             <div class="flex-1">
                 <p class="text-[10px] text-[#8D8075] font-bold uppercase">Next Step</p>
                 <div class="flex justify-between items-center">
-                    <p class="text-sm font-bold text-[#43342E]">${nextStep.name}</p>
+                    <p class="text-sm font-bold text-[#43342E]">${poEsc(nextStep.name)}</p>
                     <div class="flex gap-2 text-xs font-bold">
                         <span class="text-[#6B8E23]">+${nextStep.water}ml</span>
                         <span class="text-[#43342E]">${nextStep.time}s</span>
@@ -417,7 +427,7 @@ function poRenderStepModal() {
         <div class="space-y-6">
             <div>
                 <label class="block text-[10px] text-[#8D8075] font-bold uppercase tracking-wider mb-1">ステップ名</label>
-                <input type="text" id="poStepName" value="${step.name}" 
+                <input type="text" id="poStepName" value="${poEsc(step.name)}" 
                     class="w-full text-lg font-bold border-b-2 border-[#E6E2DD] focus:border-[#43342E] outline-none py-2 bg-transparent text-[#43342E]" placeholder="例: 1湯目">
             </div>
             <div class="bg-[#F0F5E4] p-5 rounded-sm border border-[#E6E2DD]">
@@ -451,7 +461,7 @@ function poRenderStepModal() {
             <div>
                 <label class="block text-[10px] text-[#8D8075] font-bold uppercase tracking-wider mb-1">メモ・コツ</label>
                 <textarea id="poStepDesc" class="w-full bg-white border border-[#E6E2DD] rounded-sm p-4 text-sm text-[#43342E] focus:border-[#43342E] outline-none resize-none h-20"
-                    placeholder="例: 円を描くように優しく注ぐ">${step.description || ''}</textarea>
+                    placeholder="例: 円を描くように優しく注ぐ">${poEsc(step.description || '')}</textarea>
             </div>
         </div>
     `;

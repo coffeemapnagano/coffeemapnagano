@@ -5,6 +5,26 @@
 // ─── 定数 ─────────────────────────────────
 const ONLINE_EVENT_REGION = 'ONLINE\u3001EVENT\u51FA\u5E97\u30E1\u30A4\u30F3';
 
+// ─── セキュリティ: HTMLエスケープ / URL検証 ────
+// innerHTML に挿入する文字列は必ず escapeHtml を通す（XSS対策）
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+// http/https 以外（javascript: 等）のURLは無効化する
+function safeUrl(url) {
+    try {
+        const u = new URL(String(url));
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? escapeHtml(u.href) : '#';
+    } catch (e) {
+        return '#';
+    }
+}
+
 // ─── SVGアイコン定義 ───────────────────────
 const ICONS = {
     heart: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
@@ -44,7 +64,13 @@ const elements = {
 };
 
 // ─── お気に入り管理（LocalStorage）─────────
-let favorites = JSON.parse(localStorage.getItem('coffeemap_favorites') || '[]');
+let favorites = [];
+try {
+    const saved = JSON.parse(localStorage.getItem('coffeemap_favorites') || '[]');
+    favorites = Array.isArray(saved) ? saved.filter(n => Number.isInteger(n)) : [];
+} catch (e) {
+    favorites = []; // 保存データが壊れていても動作を継続
+}
 
 function saveFavorites() {
     localStorage.setItem('coffeemap_favorites', JSON.stringify(favorites));
@@ -247,15 +273,15 @@ function renderCafes(data) {
 
             card.innerHTML = `
                 <div class="flex justify-between items-start mb-3">
-                    <span class="text-[10px] tracking-widest uppercase font-bold border px-2 py-0.5 rounded-full font-sans ${label.css || 'text-[#6B8E23] border-[#6B8E23]'}">${label.text}</span>
+                    <span class="text-[10px] tracking-widest uppercase font-bold border px-2 py-0.5 rounded-full font-sans ${label.css || 'text-[#6B8E23] border-[#6B8E23]'}">${escapeHtml(label.text)}</span>
                     <div class="flex items-center gap-2">
                         <span class="fav-btn ${favActive}" data-id="${cafe.id}" onclick="toggleFav(${cafe.id}, event)">
                             ${ICONS.heart}
                         </span>
                     </div>
                 </div>
-                <h3 class="text-lg serif font-bold text-[#43342E] mb-1 group-hover:text-[#6B8E23] transition-colors leading-snug">${cafe.name}</h3>
-                <p class="text-xs text-[#8D8075] font-medium font-sans truncate mb-3">${cafe.nameEn}</p>
+                <h3 class="text-lg serif font-bold text-[#43342E] mb-1 group-hover:text-[#6B8E23] transition-colors leading-snug">${escapeHtml(cafe.name)}</h3>
+                <p class="text-xs text-[#8D8075] font-medium font-sans truncate mb-3">${escapeHtml(cafe.nameEn)}</p>
                 <div class="card-icons">
                     ${hasIg ? ICONS.instagram : ''}
                     ${hasShop ? ICONS.shop : ''}
@@ -294,7 +320,7 @@ function renderRegionButtons() {
         btn.className = `w-full text-left py-4 px-2 border-b border-[#E6E2DD] flex justify-between items-center group hover:bg-gray-50 transition-colors`;
         btn.onclick = () => showCityView(region);
         btn.innerHTML = `
-            <span class="text-base serif font-medium text-[#43342E]">${region}</span>
+            <span class="text-base serif font-medium text-[#43342E]">${escapeHtml(region)}</span>
             <div class="flex items-center gap-2">
                 <span class="text-[10px] text-[#8D8075] font-medium">${count}件</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 text-gray-400 group-hover:text-[#43342E]"></i>
@@ -320,7 +346,7 @@ function showCityView(region) {
     const regionCount = cafes.filter(c => c.region === region).length;
     const allBtn = document.createElement('button');
     allBtn.className = "w-full text-left py-3 px-4 mb-2 bg-[#43342E] text-white font-medium serif text-sm tracking-widest flex justify-between items-center";
-    allBtn.innerHTML = `<span>${region} 全域</span><span class="text-xs opacity-70">${regionCount}件</span>`;
+    allBtn.innerHTML = `<span>${escapeHtml(region)} 全域</span><span class="text-xs opacity-70">${regionCount}件</span>`;
     allBtn.onclick = () => selectArea(region, 'all');
     elements.cityListContainer.appendChild(allBtn);
 
@@ -330,7 +356,7 @@ function showCityView(region) {
         const cityCount = cafes.filter(c => c.region === region && c.city === city).length;
         const btn = document.createElement('button');
         btn.className = "w-full text-left py-3 px-2 border-b border-[#E6E2DD] text-sm text-[#43342E] hover:text-[#6B8E23] transition-colors flex justify-between items-center";
-        btn.innerHTML = `<span>${city}</span>${cityCount > 0 ? `<span class="text-[10px] text-[#8D8075]">${cityCount}件</span>` : ''}`;
+        btn.innerHTML = `<span>${escapeHtml(city)}</span>${cityCount > 0 ? `<span class="text-[10px] text-[#8D8075]">${cityCount}件</span>` : ''}`;
         btn.onclick = () => selectArea(region, city);
         elements.cityListContainer.appendChild(btn);
     });
@@ -356,7 +382,7 @@ function openModal(id) {
     if (cafe.googleMapUrl && cafe.googleMapUrl !== "") {
         const mapLink = cafe.googleMapUrl;
         mapBtn = `
-        <a href="${mapLink}" target="_blank" class="flex items-center justify-between w-full p-4 bg-[#43342E] text-white hover:bg-[#2C2420] transition-colors group">
+        <a href="${safeUrl(mapLink)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full p-4 bg-[#43342E] text-white hover:bg-[#2C2420] transition-colors group">
             <div class="flex items-center gap-3">
                 <i data-lucide="map-pin" class="w-5 h-5"></i>
                 <span class="text-xs font-bold tracking-widest eng-font">GOOGLE MAPS</span>
@@ -368,7 +394,7 @@ function openModal(id) {
     let instagramBtn = '';
     if (cafe.instagramUrl) {
         instagramBtn = `
-        <a href="${cafe.instagramUrl}" target="_blank" class="flex items-center justify-between w-full p-4 border border-[#E6E2DD] bg-white hover:border-[#43342E] transition-colors group">
+        <a href="${safeUrl(cafe.instagramUrl)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full p-4 border border-[#E6E2DD] bg-white hover:border-[#43342E] transition-colors group">
             <div class="flex items-center gap-3">
                 <i data-lucide="instagram" class="w-5 h-5 text-[#43342E]"></i>
                 <span class="text-xs font-bold tracking-widest eng-font">INSTAGRAM</span>
@@ -380,7 +406,7 @@ function openModal(id) {
     let onlineStoreBtn = '';
     if (cafe.onlineStoreUrl) {
         onlineStoreBtn = `
-        <a href="${cafe.onlineStoreUrl}" target="_blank" class="flex items-center justify-between w-full p-4 border border-[#E6E2DD] bg-white hover:border-[#43342E] transition-colors group">
+        <a href="${safeUrl(cafe.onlineStoreUrl)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between w-full p-4 border border-[#E6E2DD] bg-white hover:border-[#43342E] transition-colors group">
             <div class="flex items-center gap-3">
                 <i data-lucide="shopping-bag" class="w-5 h-5 text-[#43342E]"></i>
                 <span class="text-xs font-bold tracking-widest eng-font">ONLINE STORE</span>
@@ -394,9 +420,9 @@ function openModal(id) {
 
     elements.modalContent.innerHTML = `
     <div class="mb-10 text-center">
-         <span class="inline-block px-3 py-1 mb-4 text-[10px] tracking-widest border rounded-full uppercase font-bold ${label.css || 'text-[#6B8E23] border-[#6B8E23]'}">${label.text}</span>
-        <h2 class="text-2xl md:text-3xl serif font-medium text-[#43342E] mb-2 leading-tight">${cafe.name}</h2>
-        <p class="text-xs text-[#8D8075] eng-font tracking-wider italic">${cafe.nameEn}</p>
+         <span class="inline-block px-3 py-1 mb-4 text-[10px] tracking-widest border rounded-full uppercase font-bold ${label.css || 'text-[#6B8E23] border-[#6B8E23]'}">${escapeHtml(label.text)}</span>
+        <h2 class="text-2xl md:text-3xl serif font-medium text-[#43342E] mb-2 leading-tight">${escapeHtml(cafe.name)}</h2>
+        <p class="text-xs text-[#8D8075] eng-font tracking-wider italic">${escapeHtml(cafe.nameEn)}</p>
         
         <div class="flex justify-center gap-4 mt-6">
             <button onclick="toggleFav(${cafe.id})" class="fav-btn ${favActive} flex items-center gap-2 px-4 py-2 border border-[#E6E2DD] rounded-full text-xs" data-id="${cafe.id}">
