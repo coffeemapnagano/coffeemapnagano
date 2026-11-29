@@ -215,3 +215,12 @@ coffeemapnagano/
 - `scratch/test_new_site.mjs`（Edge ヘッドレス自動操作）により全23項目を検証し、**全項目合格（JS例外 0件・CSP違反 0件・CSRF不正リクエスト 403遮断確認）**
 - スクリーンショット一式：`scratch/new_site_shots/`
 
+---
+
+## [2026-11-29] 姉妹サイト `coffee-monitor` のデザイン統一・セキュリティ強化・公開
+
+- 隣フォルダ `..\coffee-monitor`（https://coffeemapnagano.github.io/coffee-monitor/ ）を `COFFEEMAP NAGANO` と同じ和モダンデザイン・ダークモード・厳格CSP構成へ刷新
+- Tailwind CDN / React UMD / Babel Standalone（約3MB）を全廃し、高速な標準DOM描画＋お気に入り機能＋地方別都道府県/EC種別絞り込みを実装
+- `.github/workflows/check-updates.yml` に `git pull --rebase` を追加して日次自動更新との競合を防止
+- 詳細ログ：`..\coffee-monitor\WORK_LOG.md`
+
