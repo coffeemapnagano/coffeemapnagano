@@ -6,13 +6,12 @@
 
 ## ▶ 再開ポイント（常に最新に更新すること）
 
-**最終更新：2026-11-29 22:29（公開用ビルド・ルート同期・リモート履歴統合まで完了／GitHubアカウント認証待ち）**
+**最終更新：2026-11-29 22:34（本番公開完了・本番URLでの動作＆セキュリティ検証済み）**
 
 ### 前提（確定事項）
 - 公開URL：https://coffeemapnagano.github.io/coffeemapnagano/ （GitHub: coffeemapnagano/coffeemapnagano, main）
 - リモート `origin` 設定済み・旧公開版の履歴（`f0b5abb`）も統合済み・旧ローカル版は Git タグ `v1-legacy` で保護済み
-- 全281ページをルート直下に同期済み（`.nojekyll` 付き）。現在の GitHub Pages 設定のまま `git push` だけで即座に反映される状態
-- **残作業（ユーザー操作1回のみ）**：PCのGit資格情報が別アカウント `ideaavailable` になっているため `403 Permission denied` となった。`coffeemapnagano` で認証して `git push -u origin main --tags` を実行すれば公開完了
+- 全281ページをルート直下に同期して本番公開済み（`c23a65d`）。本番HTTPS環境にてトップ・一覧・店舗個別・エリア・抽出ツール・sitemap・robots・OGP・旧URL転送（`#shop-1` → `/shop/1/`）・Service Worker・CSP違反ゼロをすべて確認完了
 
 ### 進捗チェックリスト（全項目完了）
 - [x] Phase 0：Git化・XSS対策・noopener・manifest修正（commit `e63b6c8`）
