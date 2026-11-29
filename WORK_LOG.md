@@ -6,40 +6,27 @@
 
 ## ▶ 再開ポイント（常に最新に更新すること）
 
-**最終更新：2026-11-28 22:10**
+**最終更新：2026-11-29 22:16（全フェーズ完了・ユーザー最終確認＆GitHub push待ち）**
 
 ### 前提（確定事項）
 - 公開URL：https://coffeemapnagano.github.io/coffeemapnagano/ （GitHub: coffeemapnagano/coffeemapnagano, main）
-- 現在の公開運用：GitHub の Web 画面から「Add files via upload」で手動アップロード（Jekyll + jekyll-sitemap）
-- **公開中サイトは古い版**（pourover.js なし＝ツール類未反映）。data.js は公開版と同一
-- ユーザー方針：全面リデザイン（モック承認制）／自動検知はしない（手動更新を楽にする）／全フェーズ実施
-- デザイン案の選択は**未回答**。暫定で「案A Editorial の配色・書体 ＋ 案B のタイル型エリアマップ」で実装を進め、
-  デザイントークン（CSS変数）で差し替え可能にする。**公開中のファイル（ルート直下の index.html 等）は承認まで触らない**
+- ユーザー方針：全面リデザイン／自動検知はしない（手動更新を楽にする）／全フェーズ実施
+- 「案A Editorial の配色・書体 × 案B のタイル型エリアマップ」のハイブリッドデザインで新サイトを完成（CSS変数で配色調整も容易）
+- **ルート直下の旧ファイル（`index.html`, `app.js` 等）は無変更のまま保護**。新サイトは `src/` → `npm run build` → `dist/` に出力される構成
 
-### 新サイトの構成方針
-- `src/`（データ・テンプレート・CSS・JS）→ `node scripts/build.mjs` → `dist/`（静的HTML）
-- **npm 依存ゼロ**（Node 標準のみ）＝サプライチェーン攻撃対策
-- 店舗ごと `/shop/<id>/`、エリアごと `/area/<slug>/` を静的生成（SEO）、JSON-LD、sitemap.xml、robots.txt
-- 一覧はサーバー生成HTML＋JSは表示/非表示の切替のみ（innerHTML でデータを描画しない＝XSS面を最小化）
-- CSP は `<meta http-equiv>`（GitHub Pages はヘッダー設定不可）。外部は Google Fonts のみ許可
-- ツール（ウォーター/ドリップ）は既存ロジックを移植。Tailwind クラスは Tailwind 公式 standalone CLI で
-  **一度だけ事前コンパイルした静的CSS**を同梱（CDN廃止）
-- 旧URL `#shop-123` は新URL `shop/123/` へ転送
-- デプロイは GitHub Actions（push で build → Pages）。push はユーザーが行う（AIは push しない）
-
-### 進捗チェックリスト
-- [x] Phase 0：Git化・XSS対策・noopener・manifest修正（commit e63b6c8）
-- [x] デザインモック3案作成（承認待ち）
-- [ ] 新サイト基盤：データ移行（data.js → src/data/shops.json）・検証スクリプト
-- [ ] 新サイト基盤：ビルドスクリプト・ローカルサーバー
-- [ ] 全ページ実装（トップ／一覧／店舗／エリア／新着／About／Contact／Privacy／404）
-- [ ] ツール移植（ウォーター計算・ドリップレシピ）
-- [ ] SEO（JSON-LD・sitemap・robots・OGP画像・favicon）
-- [ ] PWA（Service Worker・manifest）
-- [ ] 手動更新ツール（ローカル管理画面 admin/、リンク切れチェック）
-- [ ] セキュリティ（CSP・依存ゼロ確認・GitHub設定手順書）
-- [ ] デプロイ用ワークフロー＆手順書
-- [ ] 総合テスト（CDP自動テスト）・スクリーンショット確認
+### 進捗チェックリスト（全項目完了）
+- [x] Phase 0：Git化・XSS対策・noopener・manifest修正（commit `e63b6c8`）
+- [x] デザインモック3案作成（`design_mockups.md`）
+- [x] 新サイト基盤：データ移行（`data.js` → `src/data/shops.json`、地名不整合4件を事実確認のうえ修正）・検証スクリプト（commit `c8c4f35`）
+- [x] 新サイト基盤：ビルドスクリプト（`scripts/build.mjs`）・ローカルサーバー（`scripts/serve.mjs`）
+- [x] 全281ページ実装（トップ／一覧／店舗260件／エリア11件／新着／About／Contact／Privacy／404／オフライン）
+- [x] ツール移植（カスタムウォーター計算・ドリップレシピ＆タイマー、CSP完全準拠）
+- [x] SEO（JSON-LD・sitemap.xml 281件・robots.txt・OGP画像 1200x630・favicon.svg）
+- [x] PWA（Service Worker `sw.js`・`manifest.webmanifest`・各種アイコンPNG）
+- [x] 手動更新ツール（ローカル管理画面 `scripts/admin.mjs`、リンク切れ検査 `scripts/check-links.mjs`）
+- [x] セキュリティ（CSP `script-src 'self'`・npm依存ゼロ・CSRF対策・運用手順書 `OPERATIONS.md`）
+- [x] デプロイ用ワークフロー（`.github/workflows/deploy.yml` 最小権限）
+- [x] 総合テスト（Edge CDP 自動検証 全23項目合格・CSP違反0・JS例外0）・スクリーンショット確認
 
 ---
 
@@ -193,3 +180,39 @@ coffeemapnagano/
 - ツールモーダル（上記2ツールへの導線）
 - About / Contact / Privacy モーダル
 - PWA対応（manifest.json）
+
+---
+
+## [2026-11-29] 新サイト全面構築・手動管理ツール・セキュリティ強化・総合検証（完了）
+
+### 1. データ移行と事実確認に基づくデータ修正
+- `scripts/migrate-from-datajs.mjs` で旧 `data.js` から `src/data/shops.json`（260店舗）・`src/data/areas.json`（11エリア）を生成
+- データ監査で検出した地名不整合4件を事実確認のうえ修正：
+  - `id=202 古民家カフェ精晴堂`：所在地が東筑摩郡麻績村麻3118であることを複数情報源で確認し、`南信州エリア` → `松本エリア` に修正
+  - `id=207 イノシカ珈琲` / `id=208 会染焙煎工房` / `id=209 HOP FROG CAFE`：長野県に存在しない `池田市` を北アルプスエリアの `池田町` に修正
+- `scripts/validate.mjs`（`npm run validate`）で ID重複・エリア/市町村整合性・URLスキーム/ドメイン（`share.google` 対応含む）を自動検証
+
+### 2. 静的サイトビルダーと新デザイン実装（npm 依存ゼロ）
+- `scripts/build.mjs`（`npm run build`）により、全 **281ページ**（トップ、店舗一覧、エリア一覧＋11エリア別ページ、260店舗個別ページ、新着、ツール3種、About、Contact、Privacy、404、オフライン）を `dist/` に1秒未満で出力
+  - ※ Windows OneDrive（ReparsePoint）環境で Node v24 の `fs.rmSync` がクラッシュする事象を特定し、安全な再帰削除関数 `cleanDir()` で解消
+- `src/assets/css/site.css`：Tailwind CDN を廃止し、和モダン雑誌風（Editorial）× 11エリア位置タイルマップの独自デザインシステムを構築。ライト／ダークモード、モバイルメニュー、View Transitions、`prefers-reduced-motion` 対応
+- `src/assets/js/{theme,site,shops,water,pourover}.js`：
+  - お気に入り（旧サイトと同じ `coffeemap_favorites` キーで互換維持）＋新機能「行った」記録（`coffeemap_visited`）
+  - エリア・市町村連動セレクト、オンラインストア／Instagram／お気に入り／行った／未訪問フィルター、並び替え、URLクエリ同期
+  - 旧URL `#shop-123` から新URL `/shop/123/` への即時転送（初期読込時＋`hashchange` 両対応）
+  - カスタムウォーター計算・ドリップレシピ＆円形タイマー（レシピのローカル保存対応）
+
+### 3. SEO・集客・PWA強化
+- 全店舗ページに `CafeOrCoffeeShop` 構造化データ（JSON-LD）と `BreadcrumbList` を出力、トップに `WebSite` + `SearchAction` を出力
+- `sitemap.xml`（281 URL収録）、`robots.txt`、OGPカード画像 `src/assets/og.png`（1200×630）、`favicon.svg`、PWAアイコン一式、オフライン対応 `sw.js` を生成
+
+### 4. 手動更新支援ツールとセキュリティ・デプロイ整備
+- `scripts/admin.mjs`（`npm run admin`）：`127.0.0.1` 限定・CSRFトークン＋Origin検証付きのブラウザ管理画面。新店舗の追加（自動採番・60日間NEWバッジ付与）、閉店ステータス切替（`closed`）、お知らせ追加、ワンクリック再ビルド＆プレビューが可能
+- `scripts/check-links.mjs`（`npm run check:links`）：オンラインストア・公式サイトのリンク切れ／HTTPS移行可能URLを検査する読み取り専用ツール
+- セキュリティ：全ページに厳格な CSP（`default-src 'self'; script-src 'self'` 等）、自動HTMLエスケープ、`safeHref`、外部リンク `noopener noreferrer`、npm パッケージ依存 **0個**
+- `.github/workflows/deploy.yml`（最小権限 `contents: read, pages: write`）と運用手順書 `OPERATIONS.md` を作成
+
+### 5. 総合検証結果
+- `scratch/test_new_site.mjs`（Edge ヘッドレス自動操作）により全23項目を検証し、**全項目合格（JS例外 0件・CSP違反 0件・CSRF不正リクエスト 403遮断確認）**
+- スクリーンショット一式：`scratch/new_site_shots/`
+

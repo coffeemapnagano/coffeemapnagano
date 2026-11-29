@@ -43,8 +43,8 @@ const isNew = (s) => {
   const diff = Date.parse(BUILD_DATE) - Date.parse(s.addedAt);
   return diff >= 0 && diff <= config.newBadgeDays * DAY;
 };
-const areaShort = (a) => (a.slug === 'online' ? 'オンライン・イベント' : a.name.replace(/エリア$/, ''));
-const cityLabel = (s) => s.city || (areaByName.get(s.region).slug === 'online' ? 'オンライン' : '');
+const areaShort = (a) => (a.slug === 'online' ? 'オンライン' : a.name.replace(/エリア$/, ''));
+const cityLabel = (s) => s.city || '';
 const fmtDate = (d) => d.replaceAll('-', '.');
 
 // ─── 出力準備（Windows OneDrive 下での Node fs.rmSync クラッシュ回避のため手動走査）───

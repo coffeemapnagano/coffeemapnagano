@@ -154,6 +154,15 @@
 
   syncStoreUI();
 
+  function checkLegacyHash() {
+    var m = /^#shop-(\d+)$/.exec(location.hash);
+    if (m && location.pathname.indexOf('/shop/') === -1) {
+      location.replace(base + 'shop/' + m[1] + '/');
+    }
+  }
+  window.addEventListener('hashchange', checkLegacyHash);
+  checkLegacyHash();
+
   window.CM = {
     toast: toast,
     getFavs: function () { return favs.slice(); },
