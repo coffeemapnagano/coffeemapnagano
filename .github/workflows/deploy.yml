@@ -1,22 +1,22 @@
-name: Deploy to GitHub Pages
+name: Validate and Sync Static Pages
 
 on:
   push:
     branches: ["main"]
+    paths:
+      - "src/**"
+      - "scripts/**"
   workflow_dispatch:
 
-# 最小権限の原則: リポジトリの中身は読み取り専用（書き換え不可）、Pages への配備権限のみ付与
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
-  group: "pages"
+  group: "build-main"
   cancel-in-progress: false
 
 jobs:
-  build:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -27,25 +27,18 @@ jobs:
         with:
           node-version: "22"
 
-      # npm パッケージ依存ゼロのため npm install 不要（サプライチェーン攻撃リスクを排除）
       - name: Validate shop data
         run: node scripts/validate.mjs
 
       - name: Build static site
         run: node scripts/build.mjs
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Commit updated pages if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: rebuild static pages"
+            git push
+          fi

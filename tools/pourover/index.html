@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; manifest-src &#39;self&#39;; worker-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; object-src &#39;none&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ドリップレシピ＆タイマー | COFFEEMAP NAGANO</title>
+<meta name="description" content="ハンドドリップの抽出レシピ（豆の量・比率・注湯ステップ）を組み立て、音付きタイマーで抽出をサポートする無料ツール。">
+<link rel="canonical" href="https://coffeemapnagano.github.io/coffeemapnagano/tools/pourover/">
+<meta property="og:site_name" content="COFFEEMAP NAGANO">
+<meta property="og:title" content="ドリップレシピ＆タイマー | COFFEEMAP NAGANO">
+<meta property="og:description" content="ハンドドリップの抽出レシピ（豆の量・比率・注湯ステップ）を組み立て、音付きタイマーで抽出をサポートする無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coffeemapnagano.github.io/coffeemapnagano/tools/pourover/">
+<meta property="og:image" content="https://coffeemapnagano.github.io/coffeemapnagano/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="usiyev1Tl8IkzSyeCunyQ0U3LcxUT0opfdeojCezvpk">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css?v=60405fbdd0">
+<script src="../../assets/js/theme.js?v=8eea630bfe"></script>
+<script src="../../assets/js/site.js?v=ddb05e7f48" defer></script>
+<script src="../../assets/js/pourover.js?v=69bf5c54a5" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://coffeemapnagano.github.io/coffeemapnagano/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://coffeemapnagano.github.io/coffeemapnagano/tools/"},{"@type":"ListItem","position":3,"name":"ドリップレシピ＆タイマー"}]}</script>
+</head>
+<body data-base="../../">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../../" aria-label="COFFEEMAP NAGANO トップへ"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
+      <a href="../../shops/">店舗一覧</a><a href="../../area/">エリア</a><a href="../../news/">新着</a><a href="../../tools/" aria-current="page">ツール</a><a href="../../about/">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn fav-link" href="../../shops/?f=fav" aria-label="お気に入り一覧"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg><span class="fav-count" data-fav-count hidden>0</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="表示テーマを切り替え"><svg class="icon i-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon i-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><svg class="icon i-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon i-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<nav class="breadcrumb" aria-label="パンくずリスト"><ol>
+  <li><a href="../../">ホーム</a></li>
+  <li><a href="../../tools/">ツール</a></li><li aria-current="page">ドリップレシピ＆タイマー</li>
+</ol></nav>
+<header class="page-head wrap"><p class="eyebrow">Pour-over Calc</p><h1 class="page-title">ドリップレシピ＆タイマー</h1><p class="lead">ハンドドリップの抽出レシピを組み立てて、タイマーで管理できます。</p></header>
+<section class="wrap narrow tool">
+  <div class="tool-bar"><button class="pill" type="button" data-po="reset-default"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg><span>デフォルトに戻す</span></button></div>
+  <div id="po-app" class="po" aria-live="polite"><p class="note">読み込み中…（JavaScript を有効にしてください）</p></div>
+</section>
+<dialog class="dialog" id="po-dialog" aria-labelledby="po-dialog-title">
+  <form method="dialog" class="dialog-inner" data-po-form>
+    <header class="dialog-head"><h2 id="po-dialog-title">ステップの設定</h2><button class="icon-btn" value="cancel" aria-label="閉じる"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button></header>
+    <div class="dialog-body">
+      <label class="field-label" for="po-name">ステップ名</label>
+      <input class="input" id="po-name" name="name" maxlength="30" placeholder="例: 1湯目">
+      <div class="field tone-box teal">
+        <div class="field-head"><label for="po-water"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></svg>湯量</label><span class="num"><input class="input num" id="po-water" name="water" type="number" min="0" max="1000" inputmode="numeric"><small>ml</small></span></div>
+        <input class="range" type="range" min="0" max="300" step="1" data-sync="po-water">
+      </div>
+      <div class="field tone-box amber">
+        <div class="field-head"><label for="po-time"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>時間</label><span class="num"><input class="input num" id="po-time" name="time" type="number" min="0" max="600" inputmode="numeric"><small>秒</small></span></div>
+        <input class="range" type="range" min="0" max="180" step="1" data-sync="po-time">
+      </div>
+      <label class="field-label" for="po-desc">メモ・コツ</label>
+      <textarea class="input" id="po-desc" name="description" rows="3" maxlength="120" placeholder="例: 円を描くように優しく注ぐ"></textarea>
+    </div>
+    <footer class="dialog-foot">
+      <button class="icon-btn danger" type="button" data-po="delete-step" aria-label="このステップを削除"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></svg></button>
+      <button class="btn grow" type="submit" value="save"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg><span>保存する</span></button>
+    </footer>
+  </form>
+</dialog>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+      <p>長野の珈琲と、豊かな時間を繋ぐ。</p>
+      <p class="footer-count">Total 260 Spots Listed</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="../../shops/">店舗一覧</a><a href="../../area/">エリア</a><a href="../../news/">新着</a><a href="../../tools/">ツール</a>
+      <a href="../../about/">About</a><a href="../../contact/">掲載依頼・お問い合わせ</a><a href="../../privacy/">プライバシーポリシー</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 COFFEEMAP NAGANO</span><span>最終更新 2026.11.29</span></div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

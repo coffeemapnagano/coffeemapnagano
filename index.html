@@ -1,647 +1,241 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>COFFEEMAP NAGANO | 長野で、コーヒーを。</title>
-    <meta name="description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅したインタラクティブマップ。あなたにぴったりの1杯が見つかります。">
-    <meta name="google-site-verification" content="usiyev1Tl8IkzSyeCunyQ0U3LcxUT0opfdeojCezvpk" />
-    <!-- OGP -->
-    <meta property="og:title" content="COFFEEMAP NAGANO | 長野で、コーヒーを。">
-    <meta property="og:description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅。あなたにぴったりの1杯が見つかります。">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ja_JP">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="COFFEEMAP NAGANO | 長野で、コーヒーを。">
-    <meta name="twitter:description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅。">
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#43342E">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <!-- ローダー用インラインスタイル (外部リソースに依存せず即座に適用) -->
-    <style>
-        #loader {
-            position: fixed; inset: 0; z-index: 9999;
-            display: flex; justify-content: center; align-items: center;
-            background: #F9F8F4;
-            animation: _loaderOut 0.6s ease 3s forwards;
-        }
-        @keyframes _loaderOut {
-            to { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; manifest-src &#39;self&#39;; worker-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; object-src &#39;none&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>COFFEEMAP NAGANO | 長野で、コーヒーを。</title>
+<meta name="description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅したコーヒーマップ。エリアや気分から、あなたにぴったりの一杯が見つかります。">
+<link rel="canonical" href="https://coffeemapnagano.github.io/coffeemapnagano/">
+<meta property="og:site_name" content="COFFEEMAP NAGANO">
+<meta property="og:title" content="COFFEEMAP NAGANO | 長野で、コーヒーを。">
+<meta property="og:description" content="長野県内のスペシャルティコーヒーショップや自家焙煎カフェを網羅したコーヒーマップ。エリアや気分から、あなたにぴったりの一杯が見つかります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coffeemapnagano.github.io/coffeemapnagano/">
+<meta property="og:image" content="https://coffeemapnagano.github.io/coffeemapnagano/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="usiyev1Tl8IkzSyeCunyQ0U3LcxUT0opfdeojCezvpk">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="./assets/css/site.css?v=60405fbdd0">
+<script src="./assets/js/theme.js?v=8eea630bfe"></script>
+<script src="./assets/js/site.js?v=ddb05e7f48" defer></script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap"
-        rel="stylesheet">
-
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@0.468.0"></script>
-
-    <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"COFFEEMAP NAGANO","alternateName":"長野コーヒーマップ","url":"https://coffeemapnagano.github.io/coffeemapnagano/","inLanguage":"ja","potentialAction":{"@type":"SearchAction","target":"https://coffeemapnagano.github.io/coffeemapnagano/shops/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 </head>
-
-<body class="relative min-h-screen">
-
-    <!-- ローディング画面 -->
-    <div id="loader">
-        <div class="text-center">
-            <h1 class="text-3xl serif tracking-widest mb-4 text-[#43342E] font-medium">COFFEEMAP</h1>
-            <p class="text-[11px] tracking-[0.4em] text-[#8D8075] uppercase eng-font font-semibold">Nagano Prefecture
-            </p>
-            <div class="mt-6 w-8 h-[1px] bg-[#43342E] mx-auto opacity-30"></div>
-        </div>
+<body data-base="./">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="./" aria-label="COFFEEMAP NAGANO トップへ"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
+      <a href="./shops/">店舗一覧</a><a href="./area/">エリア</a><a href="./news/">新着</a><a href="./tools/">ツール</a><a href="./about/">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn fav-link" href="./shops/?f=fav" aria-label="お気に入り一覧"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg><span class="fav-count" data-fav-count hidden>0</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="表示テーマを切り替え"><svg class="icon i-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon i-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><svg class="icon i-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon i-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
     </div>
-    <!-- 安全弁: 後続スクリプトが失敗してもローダーを確実に消す -->
-    <script>
-        setTimeout(function(){
-            var l=document.getElementById('loader');
-            if(l&&l.style.display!=='none'){l.style.opacity='0';l.style.pointerEvents='none';setTimeout(function(){l.style.display='none'},600)}
-        },3000);
-    </script>
+  </div>
+</header>
+<main id="main">
 
-    <!-- 固定ヘッダー -->
-    <header
-        class="fixed w-full top-0 left-0 z-40 bg-[#F9F8F4]/95 backdrop-blur-md border-b border-[#E6E2DD] shadow-sm transition-transform duration-300"
-        id="mainHeader">
-        <div class="container mx-auto px-6 h-16 md:h-20 flex justify-between items-center">
-            <!-- ロゴ（クリックでトップへ） -->
-            <button onclick="goHome()" class="flex items-center gap-3 group">
-                <div
-                    class="w-8 h-8 border border-[#43342E] text-[#43342E] flex items-center justify-center rounded-full transition-colors group-hover:bg-[#43342E] group-hover:text-white">
-                    <span class="serif font-bold text-sm pb-0.5">珈</span>
-                </div>
-                <div class="flex flex-col items-start">
-                    <span
-                        class="text-base serif font-semibold tracking-widest text-[#43342E] leading-none mb-0.5">COFFEEMAP</span>
-                    <span
-                        class="text-[9px] tracking-[0.2em] text-[#8D8075] uppercase eng-font font-medium leading-none">NAGANO</span>
-                </div>
-            </button>
-
-            <!-- メニューボタン -->
-            <button onclick="openMenuModal()" class="p-2 -mr-2 text-[#43342E] btn-touch">
-                <i data-lucide="menu" class="w-6 h-6"></i>
-            </button>
-        </div>
-    </header>
-
-    <main class="relative w-full overflow-hidden">
-
-        <!-- HOME VIEW: 最初の画面（検索メイン） -->
-        <section id="view-home"
-            class="view-section active flex flex-col justify-center items-center min-h-[90vh] container mx-auto px-6">
-            <div class="w-full max-w-lg mx-auto text-center -mt-20">
-                <p class="text-[11px] tracking-[0.3em] text-[#6B8E23] uppercase font-bold eng-font mb-6 fade-in-up"
-                    style="animation-delay: 0.1s">Discover Your Cup</p>
-                <h1 class="text-4xl md:text-5xl serif font-medium text-[#43342E] leading-relaxed mb-6 fade-in-up"
-                    style="animation-delay: 0.2s">
-                    長野の<br class="md:hidden">珈琲と出会う。
-                </h1>
-                <!-- <p class="text-sm text-[#8D8075] leading-loose mb-12 fade-in-up font-sans" style="animation-delay: 0.3s">雄大な山々と清らかな水。信州の風土に根ざした、個性豊かなロースタリーとカフェの案内板。</p> -->
-
-                <!-- メインアクション -->
-                <div class="flex flex-col gap-4 fade-in-up" style="animation-delay: 0.4s">
-                    <button onclick="openCityModal()"
-                        class="btn-touch w-full py-5 bg-[#43342E] text-white rounded-sm shadow-lg flex items-center justify-center gap-3 group relative overflow-hidden">
-                        <span
-                            class="absolute inset-0 w-full h-full bg-white/5 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
-                        <i data-lucide="map-pin" class="w-4 h-4"></i>
-                        <span class="serif text-base tracking-widest font-medium">エリアから探す</span>
-                    </button>
-
-                    <button onclick="searchRandom()"
-                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors">
-                        <i data-lucide="shuffle" class="w-4 h-4"></i>
-                        <span class="serif text-base tracking-widest font-medium">ランダムに出会う</span>
-                    </button>
-
-                    <a href="https://maps.app.goo.gl/Mbn54Tmyd5XvXhJRA" target="_blank" rel="noopener noreferrer"
-                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#6B8E23] hover:text-[#6B8E23] transition-colors no-underline">
-                        <i data-lucide="map" class="w-4 h-4"></i>
-                        <span class="serif text-base tracking-widest font-medium">Google Mapで全店舗を見る</span>
-                    </a>
-
-                    <button onclick="openToolsModal()"
-                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors">
-                        <i data-lucide="wrench" class="w-4 h-4"></i>
-                        <span class="serif text-base tracking-widest font-medium">お役立ちツール</span>
-                    </button>
-
-                    <button onclick="showFavorites()" id="favHomeBtn"
-                        class="btn-touch w-full py-5 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm shadow-sm flex items-center justify-center gap-3 hover:border-[#43342E] transition-colors hidden">
-                        <i data-lucide="heart" class="w-4 h-4 text-[#E25555]"></i>
-                        <span class="serif text-base tracking-widest font-medium">お気に入り (<span
-                                id="favCountHome">0</span>)</span>
-                    </button>
-
-                    <!-- キーワード検索 -->
-                    <div class="relative mt-2">
-                        <input type="text" id="keywordInput" placeholder="検索..."
-                            class="w-full bg-transparent border-b border-[#D1CEC7] py-3 pl-8 pr-4 text-sm text-[#43342E] focus:outline-none focus:border-[#43342E] transition-colors placeholder-gray-400 serif text-center">
-                        <i data-lucide="search"
-                            class="absolute left-[calc(50%-80px)] md:left-[calc(50%-100px)] top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- フッター的要素 -->
-            <div class="absolute bottom-10 left-0 w-full text-center fade-in-up" style="animation-delay: 0.6s">
-                <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase eng-font">Total <span
-                        id="totalCountDisplay">0</span> Spots Listed</p>
-            </div>
-        </section>
-
-
-        <!-- LIST VIEW: 検索結果画面 -->
-        <section id="view-list" class="view-section container mx-auto px-6 md:px-12">
-            <!-- 検索条件ヘッダー -->
-            <div class="sticky top-0 bg-[#F9F8F4]/95 backdrop-blur z-20 pb-4 pt-2 mb-6 border-b border-[#E6E2DD]">
-                <div class="flex justify-between items-end mb-3">
-                    <div>
-                        <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase font-bold mb-1 eng-font">SEARCH
-                            RESULT</p>
-                        <h2 id="resultTitle" class="text-2xl serif text-[#43342E] font-medium tracking-wide">長野県全域</h2>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span id="resultCount" class="text-xs text-[#8D8075] font-medium"></span>
-                        <button onclick="openCityModal()"
-                            class="text-xs text-[#6B8E23] border border-[#6B8E23] px-3 py-1.5 rounded-full hover:bg-[#6B8E23] hover:text-white transition-colors">
-                            条件変更
-                        </button>
-                    </div>
-                </div>
-                <!-- フィルターチップ -->
-                <div class="flex gap-2 flex-wrap">
-                    <button id="filterOnline" onclick="toggleFilter('online')" class="filter-chip">
-                        <i data-lucide="shopping-bag" class="w-3 h-3"></i> オンラインストアあり
-                    </button>
-                    <button id="filterFav" onclick="toggleFilter('fav')" class="filter-chip">
-                        <i data-lucide="heart" class="w-3 h-3"></i> お気に入り
-                    </button>
-                </div>
-            </div>
-
-            <!-- リスト -->
-            <div id="cafeGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
-                <!-- JSで生成 -->
-            </div>
-
-            <!-- 結果なし -->
-            <div id="noResults"
-                class="hidden py-32 text-center bg-white border border-dashed border-[#D1CEC7] rounded-sm mt-8">
-                <i data-lucide="coffee" class="w-10 h-10 mx-auto text-[#D1CEC7] mb-6 opacity-50"></i>
-                <p class="serif text-lg text-[#8D8075] mb-2">条件に一致するカフェが見つかりませんでした。</p>
-                <button onclick="goHome()"
-                    class="text-xs font-bold text-[#6B8E23] border-b border-[#6B8E23] pb-1 mt-4 inline-block">トップに戻る</button>
-            </div>
-
-            <!-- フッター -->
-            <div class="site-footer">
-                <p class="text-[10px] text-[#8D8075] tracking-[0.2em] uppercase eng-font mb-1">Total <span
-                        id="totalCountFooter">0</span> Spots Listed</p>
-                <p class="text-[10px] text-[#8D8075] tracking-widest eng-font">&copy; 2025 COFFEEMAP NAGANO</p>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- スクロールトップボタン -->
-    <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <i data-lucide="arrow-up" class="w-5 h-5"></i>
-    </button>
-
-
-    <!-- メニューモーダル (About/Contactへの導線) -->
-    <div id="menuModal"
-        class="fixed inset-0 z-[60] bg-[#2A2522]/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center">
-        <div class="text-center">
-            <button onclick="closeMenuModal()"
-                class="absolute top-6 right-6 p-2 text-white/50 hover:text-white transition-colors">
-                <i data-lucide="x" class="w-8 h-8"></i>
-            </button>
-
-            <nav class="flex flex-col gap-8">
-                <button onclick="closeMenuModal(); goHome();"
-                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Home</button>
-                <button onclick="closeMenuModal(); openAboutModal();"
-                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">About</button>
-                <button onclick="closeMenuModal(); openContactModal();"
-                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Contact</button>
-                <button onclick="closeMenuModal(); openToolsModal();"
-                    class="serif text-2xl text-white font-medium hover:text-[#6B8E23] transition-colors">Tools</button>
-                <button onclick="closeMenuModal(); openPrivacyModal();"
-                    class="serif text-xl text-white/60 font-medium hover:text-white transition-colors">Privacy
-                    Policy</button>
-            </nav>
-
-            <div class="mt-16">
-                <p class="text-[10px] text-white/30 tracking-widest eng-font">&copy; 2025 COFFEEMAP NAGANO. All Rights
-                    Reserved.</p>
-            </div>
-        </div>
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="eyebrow">Discover your cup — Nagano</p>
+    <h1 class="hero-title">長野の珈琲と、<br>出会う。</h1>
+    <p class="lead">信州に点在するロースタリー、喫茶、コーヒースタンド。<br class="pc">エリアや気分から、次の一杯を探せる案内板です。</p>
+    <form class="search" action="shops/" method="get" role="search">
+      <label class="sr-only" for="hero-q">店名・市町村で探す</label>
+      <input id="hero-q" name="q" type="search" placeholder="店名・市町村で探す" autocomplete="off" enterkeyhint="search">
+      <button type="submit"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg><span>探す</span></button>
+    </form>
+    <div class="hero-actions">
+      <button class="btn" type="button" data-random="67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,249,102,103,104,105,106,254,107,108,109,110,111,112,258,148,149,150,151,152,153,154,155,156,157,158,15,16,8,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,10,11,12,251,255,171,188,189,3,4,250,184,185,186,187,190,191,192,193,194,195,1,2,256,210,211,212,213,214,174,175,176,177,178,179,180,181,182,183,5,6,7,233,170,215,197,198,199,200,201,206,234,205,202,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,239,260,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,238,173,172,165,166,167,168,169,138,139,140,141,142,143,144,145,146,147,223,207,208,209,161,162,163,164,203,204,113,114,115,116,159,160,19,20,21,22,23,24,25,26,27,28,29,30,31,33,34,35,36,37,38,39,40,13,14,9,196,17,18,248,216,217,218,219,220,221,222,224,225,226,227,228,229,230,231,232,235,236,237,240,241,242,243,244,245,246,247,252,253,257,259,261"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></svg><span>ランダムに出会う</span></button>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/Mbn54Tmyd5XvXhJRA" target="_blank" rel="noopener noreferrer"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></svg><span>Googleマップで全店舗を見る</span><svg class="icon sm arrow" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg></a>
     </div>
+    <dl class="stats">
+      <div><dt>掲載店</dt><dd>260</dd></div>
+      <div><dt>エリア</dt><dd>10</dd></div>
+      <div><dt>市町村</dt><dd>41</dd></div>
+      <div><dt>オンライン・イベント</dt><dd>32</dd></div>
+    </dl>
+  </div>
+  <p class="tate" aria-hidden="true">山と水と、一杯の珈琲</p>
+</section>
 
+<section class="section wrap" id="areas" aria-labelledby="areas-h">
+  <header class="section-head"><h2 id="areas-h">エリアから探す</h2><span class="eyebrow">Area</span></header>
+  <div class="area-layout">
+    <nav class="tilemap" aria-label="エリアマップ（位置関係を簡略化した模式図）">
+  <a class="tile tile-saku area-saku" href="./area/saku/">
+    <span class="tile-name">佐久</span><span class="tile-en">Saku</span><span class="tile-count">45</span>
+  </a><a class="tile tile-ueda area-ueda" href="./area/ueda/">
+    <span class="tile-name">上田</span><span class="tile-en">Ueda</span><span class="tile-count">28</span>
+  </a><a class="tile tile-suwa area-suwa" href="./area/suwa/">
+    <span class="tile-name">諏訪</span><span class="tile-en">Suwa</span><span class="tile-count">23</span>
+  </a><a class="tile tile-kamiina area-kamiina" href="./area/kamiina/">
+    <span class="tile-name">上伊那</span><span class="tile-en">Kami-Ina</span><span class="tile-count">15</span>
+  </a><a class="tile tile-minamishinshu area-minamishinshu" href="./area/minamishinshu/">
+    <span class="tile-name">南信州</span><span class="tile-en">Minami-Shinshu</span><span class="tile-count">8</span>
+  </a><a class="tile tile-kiso area-kiso" href="./area/kiso/">
+    <span class="tile-name">木曽</span><span class="tile-en">Kiso</span><span class="tile-count">1</span>
+  </a><a class="tile tile-matsumoto area-matsumoto" href="./area/matsumoto/">
+    <span class="tile-name">松本</span><span class="tile-en">Matsumoto</span><span class="tile-count">54</span>
+  </a><a class="tile tile-kita-alps area-kita-alps" href="./area/kita-alps/">
+    <span class="tile-name">北アルプス</span><span class="tile-en">Kita-Alps</span><span class="tile-count">14</span>
+  </a><a class="tile tile-nagano area-nagano" href="./area/nagano/">
+    <span class="tile-name">長野</span><span class="tile-en">Nagano</span><span class="tile-count">36</span>
+  </a><a class="tile tile-hokushin area-hokushin" href="./area/hokushin/">
+    <span class="tile-name">北信</span><span class="tile-en">Hokushin</span><span class="tile-count">4</span>
+  </a><a class="tile tile-online area-online" href="./area/online/">
+    <span class="tile-name">オンライン</span><span class="tile-en">Online / Event</span><span class="tile-count">32</span>
+  </a>
+</nav>
+    <ol class="area-index">
+      <li><a href="area/saku/"><span class="no">01</span><span class="nm">佐久エリア</span><span class="ct">45 店</span></a></li><li><a href="area/ueda/"><span class="no">02</span><span class="nm">上田エリア</span><span class="ct">28 店</span></a></li><li><a href="area/suwa/"><span class="no">03</span><span class="nm">諏訪エリア</span><span class="ct">23 店</span></a></li><li><a href="area/kamiina/"><span class="no">04</span><span class="nm">上伊那エリア</span><span class="ct">15 店</span></a></li><li><a href="area/minamishinshu/"><span class="no">05</span><span class="nm">南信州エリア</span><span class="ct">8 店</span></a></li><li><a href="area/kiso/"><span class="no">06</span><span class="nm">木曽エリア</span><span class="ct">1 店</span></a></li><li><a href="area/matsumoto/"><span class="no">07</span><span class="nm">松本エリア</span><span class="ct">54 店</span></a></li><li><a href="area/kita-alps/"><span class="no">08</span><span class="nm">北アルプスエリア</span><span class="ct">14 店</span></a></li><li><a href="area/nagano/"><span class="no">09</span><span class="nm">長野エリア</span><span class="ct">36 店</span></a></li><li><a href="area/hokushin/"><span class="no">10</span><span class="nm">北信エリア</span><span class="ct">4 店</span></a></li><li><a href="area/online/"><span class="no">11</span><span class="nm">ONLINE、EVENT出店メイン</span><span class="ct">32 店</span></a></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- エリア選択モーダル (スマホ最適化) -->
-    <div id="cityModal" class="fixed inset-0 z-[70] bg-[#FDFCF8] translate-y-full slide-over-modal flex flex-col">
-        <!-- ヘッダー -->
-        <div class="bg-white border-b border-[#E6E2DD] px-6 py-4 flex justify-between items-center flex-shrink-0">
-            <h3 class="serif text-lg font-bold text-[#43342E] tracking-widest" id="cityModalTitle">エリアを選択</h3>
-            <button onclick="closeCityModal()" class="p-2 -mr-2 text-gray-400 hover:text-[#43342E]">
-                <i data-lucide="x" class="w-6 h-6"></i>
-            </button>
-        </div>
+<section class="section wrap" aria-labelledby="latest-h">
+  <header class="section-head"><h2 id="latest-h">最近掲載したお店</h2><a class="more" href="shops/?sort=new">すべて見る <svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></header>
+  <div class="grid"><article class="card" data-shop data-id="261" data-area="online" data-city="" data-ig="1" data-online="1" data-added="" data-name="uni coffee stand" data-search="uni coffee stand   online、event出店メイン オンライン 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/261/">
+    <span class="card-place">オンライン</span>
+    <h3 class="card-title">uni coffee stand</h3>
+    
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      <span title="オンラインストアあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="sr-only">オンラインストアあり</span></span>
+      
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="261" aria-pressed="false" aria-label="uni coffee stand をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article><article class="card" data-shop data-id="260" data-area="matsumoto" data-city="安曇野市" data-ig="1" data-online="1" data-added="" data-name="焙煎:CHOP COFFEE" data-search="timings bake shop azumino 焙煎:chop coffee 安曇野市 松本エリア 松本 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/260/">
+    <span class="card-place">松本 · 安曇野市</span>
+    <h3 class="card-title">TIMINGS Bake Shop Azumino</h3>
+    <span class="card-sub">焙煎:CHOP COFFEE</span>
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      <span title="オンラインストアあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="sr-only">オンラインストアあり</span></span>
+      <span title="地図あり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span class="sr-only">地図あり</span></span>
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="260" aria-pressed="false" aria-label="TIMINGS Bake Shop Azumino をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article><article class="card" data-shop data-id="259" data-area="online" data-city="" data-ig="1" data-online="1" data-added="" data-name="ずくカフェ" data-search="ずくカフェ   online、event出店メイン オンライン 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/259/">
+    <span class="card-place">オンライン</span>
+    <h3 class="card-title">ずくカフェ</h3>
+    
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      <span title="オンラインストアあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg><span class="sr-only">オンラインストアあり</span></span>
+      
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="259" aria-pressed="false" aria-label="ずくカフェ をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article><article class="card" data-shop data-id="258" data-area="saku" data-city="小諸市" data-ig="1" data-online="0" data-added="" data-name="koti days" data-search="koti days  小諸市 佐久エリア 佐久 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/258/">
+    <span class="card-place">佐久 · 小諸市</span>
+    <h3 class="card-title">koti days</h3>
+    
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      
+      <span title="地図あり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span class="sr-only">地図あり</span></span>
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="258" aria-pressed="false" aria-label="koti days をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article><article class="card" data-shop data-id="257" data-area="online" data-city="" data-ig="1" data-online="0" data-added="" data-name="MORE" data-search="more   online、event出店メイン オンライン 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/257/">
+    <span class="card-place">オンライン</span>
+    <h3 class="card-title">MORE</h3>
+    
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      
+      
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="257" aria-pressed="false" aria-label="MORE をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article><article class="card" data-shop data-id="256" data-area="suwa" data-city="原村" data-ig="1" data-online="0" data-added="" data-name="狼森珈琲" data-search="狼森珈琲  原村 諏訪エリア 諏訪 自家焙煎 スペシャルティ">
+  
+  <a class="card-link" href="./shop/256/">
+    <span class="card-place">諏訪 · 原村</span>
+    <h3 class="card-title">狼森珈琲</h3>
+    
+  </a>
+  <div class="card-foot">
+    <span class="card-icons">
+      <span title="Instagramあり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg><span class="sr-only">Instagramあり</span></span>
+      
+      <span title="地図あり"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg><span class="sr-only">地図あり</span></span>
+    </span>
+    <span class="visited-mark" data-visited-mark hidden><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>行った</span>
+    <button class="fav-btn" type="button" data-fav="256" aria-pressed="false" aria-label="狼森珈琲 をお気に入りに追加"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg></button>
+  </div>
+</article></div>
+</section>
 
-        <!-- コンテンツ -->
-        <div class="flex-grow overflow-y-auto p-6 bg-[#FDFCF8] relative">
-
-            <!-- View 1: 広域エリア -->
-            <div id="regionView" class="w-full space-y-3">
-                <p class="text-xs text-[#8D8075] mb-4">探したい地域を選んでください</p>
-                <div id="regionButtonsContainer" class="grid grid-cols-1 gap-3">
-                    <!-- JS生成 -->
-                </div>
-            </div>
-
-            <!-- View 2: 市区町村 -->
-            <div id="cityView" class="w-full hidden">
-                <button onclick="showRegionView()"
-                    class="mb-6 flex items-center gap-2 text-xs text-[#8D8075] font-bold tracking-widest">
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i> BACK
-                </button>
-                <div id="cityListContainer" class="space-y-2">
-                    <!-- JS生成 -->
-                </div>
-            </div>
-        </div>
+<section class="section wrap split" aria-labelledby="tools-h">
+  <div>
+    <header class="section-head"><h2 id="tools-h">お役立ちツール</h2><span class="eyebrow">Tools</span></header>
+    <div class="tool-cards">
+      <a class="tool-card" href="tools/water/"><svg class="icon lg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></svg><span><strong>カスタムウォーター計算</strong><small>Mg・Ca・KH の配合を計算</small></span></a>
+      <a class="tool-card" href="tools/pourover/"><svg class="icon lg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" /><path d="M6.453 15h11.094" /><path d="M8.5 2h7" /></svg><span><strong>ドリップレシピ＆タイマー</strong><small>抽出ステップを組み立てて計測</small></span></a>
     </div>
-
-
-    <!-- 詳細モーダル (デザイン調整) -->
-    <div id="detailModal"
-        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <div
-            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center shadow-sm">
-            <button onclick="closeModal()"
-                class="flex items-center gap-1 text-xs font-medium text-[#43342E] border border-[#E6E2DD] bg-white px-3 py-2 rounded-full">
-                <i data-lucide="arrow-left" class="w-3 h-3"></i>
-                <span>戻る</span>
-            </button>
-            <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">SHOP DETAIL</span>
-            <div class="w-10"></div> <!-- スペーサー -->
-        </div>
-        <div id="modalContent" class="flex-grow pb-32 px-6 pt-10 container mx-auto max-w-2xl">
-            <!-- JS生成 -->
-        </div>
+  </div>
+  <div>
+    <header class="section-head"><h2>お知らせ</h2><a class="more" href="news/">一覧 <svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></header>
+    <ul class="news-list"><li><time datetime="2026-11-28">2026.11.28</time><span>サイトをリニューアルしました</span></li></ul>
+    <a class="btn btn-ghost block" href="contact/"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span>掲載依頼・情報の修正はこちら</span></a>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="./"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+      <p>長野の珈琲と、豊かな時間を繋ぐ。</p>
+      <p class="footer-count">Total 260 Spots Listed</p>
     </div>
-
-    <!-- About/Contact/Privacy モーダル (共通デザイン) -->
-    <div id="aboutModal"
-        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <div
-            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
-            <button onclick="closeAboutModal()" class="p-2 text-gray-500"><i data-lucide="x"
-                    class="w-6 h-6"></i></button>
-        </div>
-        <div class="p-8 container mx-auto max-w-2xl text-center">
-            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8">長野の珈琲と、<br>豊かな時間を繋ぐ。</h2>
-            <div class="text-sm leading-loose text-justify text-[#3D3330] space-y-6">
-                <p>「COFFEEMAP NAGANO」は、長野県内に点在する魅力的なカフェやロースタリー、形態を問わずこだわりのコーヒーを提供する方々を紹介する案内板です。</p>
-                <p>雄大な山々に囲まれ、清らかな水が流れる長野県は、美味しいコーヒーを楽しむのに最適な場所。古民家を改装した落ち着きのあるカフェから、最新のスペシャルティコーヒーを提供するスタンドまで、多様なコーヒーカルチャーが根付いています。
-                </p>
-                <p>私は、一杯のコーヒーがもたらす豊かさを信じています。それは単なる飲み物ではなく、旅の目的であり、日常の休息であり、誰かと繋がるきっかけでもあります。このサイトを通じて、あなたにとっての「最高の一杯」や「お気に入りの場所」が見つかることを願っています。
-                </p>
-                <br>
-                <a href="https://note.com/mokusuru"
-                    class="inline-block border border-[#43342E] px-8 py-3 text-sm tracking-widest hover:bg-[#43342E] hover:text-white transition-colors">作成者：長野で楽しむ、コーヒーと日常。</a>
-                <div class="pt-8 mt-8 border-t border-[#E6E2DD]">
-                    <p class="text-right text-xs text-[#8D8075]">最終更新：2025年12月25日</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="contactModal"
-        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <div
-            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
-            <button onclick="closeContactModal()" class="p-2 text-gray-500"><i data-lucide="x"
-                    class="w-6 h-6"></i></button>
-        </div>
-        <div class="p-8 container mx-auto max-w-2xl text-center">
-            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8">Contact</h2>
-            <p class="text-sm mb-8">掲載のご依頼や修正につきましては、<br>下記よりお問い合わせください。</p>
-            <a href="mailto:coffeemapnagano@gmail.com"
-                class="inline-block border border-[#43342E] px-8 py-3 text-sm tracking-widest hover:bg-[#43342E] hover:text-white transition-colors">
-                SEND EMAIL
-            </a>
-        </div>
-    </div>
-
-    <div id="privacyModal"
-        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <div
-            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
-            <button onclick="closePrivacyModal()" class="p-2 text-gray-500"><i data-lucide="x"
-                    class="w-6 h-6"></i></button>
-        </div>
-        <div class="p-8 container mx-auto max-w-2xl text-justify text-sm leading-loose">
-            <h2 class="text-2xl serif font-bold text-[#43342E] mb-8 text-center">Privacy Policy</h2>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">1. 基本方針</h3>
-            <p>COFFEEMAP NAGANO（以下、「当サイト」）は、ユーザーの個人情報の重要性を認識し、その保護を徹底するために、以下のプライバシーポリシーを定めます。</p>
-            <br>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">2. 個人情報の収集</h3>
-            <p>当サイトでは、お問い合わせやサービスの利用に伴い、お名前、メールアドレス等の個人情報をご提供いただく場合があります。これらの情報は、ユーザーの同意なく第三者に開示・提供することはありません。</p>
-            <br>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">3. 個人情報の利用目的</h3>
-            <p>収集した個人情報は、以下の目的のために利用します。<br>・お問い合わせへの対応<br>・サイトの改善およびサービスの向上<br>・新着情報や更新情報の通知</p>
-            <br>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">4. Cookie（クッキー）の使用</h3>
-            <p>当サイトでは、アクセス解析や利便性向上のためにCookieを使用しています。Cookieはブラウザの設定により無効化することができますが、その場合、サイトの一部機能が利用できなくなる可能性があります。</p>
-            <br>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">5. アクセス解析ツール</h3>
-            <p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。このデータは匿名で収集されており、個人を特定するものではありません。</p>
-            <br>
-            <h3 class="text-lg font-bold text-[#43342E] mb-3 serif">6. 免責事項</h3>
-            <p>当サイトに掲載されている情報の正確性には万全を期していますが、利用者が当サイトの情報を用いて行う一切の行為について、当サイトは責任を負いません。</p>
-            <div class="pt-8 mt-8 border-t border-[#E6E2DD]">
-                <p class="text-right text-xs text-[#8D8075]">制定日：2025年11月30日</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- カスタムウォーター計算モーダル -->
-    <div id="waterCalcModal" class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <!-- ヘッダー -->
-        <div class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center">
-            <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">CUSTOM WATER CALC</span>
-            <button onclick="closeWaterCalcModal()" class="p-2 text-gray-500"><i data-lucide="x" class="w-6 h-6"></i></button>
-        </div>
-        
-        <!-- コンテンツ -->
-        <div class="p-6 container mx-auto max-w-2xl space-y-8">
-            <!-- タイトル -->
-            <div class="text-center space-y-1">
-                <h2 class="text-2xl serif font-bold text-[#43342E]">カスタムウォーター計算</h2>
-                <p class="text-xs text-[#8D8075]">硬度GH(Mg/Ca)とアルカリ度KHを調整し、カスタムウォーターを作成。</p>
-            </div>
-            
-            <!-- プリセット -->
-            <div class="text-center">
-                <p class="text-[10px] tracking-[0.2em] text-[#8D8075] uppercase font-bold mb-3">Presets</p>
-                <div class="flex justify-center gap-3" id="wcPresets"></div>
-            </div>
-            
-            <!-- 入力セクション -->
-            <div class="bg-white p-6 rounded-sm border border-[#E6E2DD] space-y-8">
-                <!-- 総量 -->
-                <div>
-                    <div class="flex justify-between items-end mb-3">
-                        <label class="text-sm font-medium text-[#43342E] flex items-center gap-2">
-                            <i data-lucide="beaker" class="w-4 h-4 text-[#8D8075]"></i> 作成する総量
-                        </label>
-                        <div><span id="wcVolumeVal" class="text-2xl font-bold text-[#43342E]">1000</span><span class="text-xs text-[#8D8075] ml-1">ml</span></div>
-                    </div>
-                    <input type="range" id="wcVolume" min="100" max="5000" step="10" value="1000" class="tool-slider w-full" oninput="updateWaterCalc()">
-                    <div class="flex justify-between text-[10px] text-[#8D8075] mt-1"><span>100ml</span><span>2500ml</span><span>5000ml</span></div>
-                </div>
-                <div class="h-px bg-[#E6E2DD]"></div>
-                <!-- Mg -->
-                <div>
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span> Magnesium (Mg)
-                            </label>
-                            <p class="text-[10px] text-[#8D8075] pl-5">フルーティーさ、甘さ、酸味の明確化</p>
-                        </div>
-                        <div><span id="wcMgVal" class="text-2xl font-bold text-teal-800">68</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
-                    </div>
-                    <input type="range" id="wcMg" min="0" max="200" step="1" value="68" class="tool-slider tool-slider-teal w-full" oninput="updateWaterCalc()">
-                </div>
-                <!-- Ca -->
-                <div>
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Calcium (Ca)
-                            </label>
-                            <p class="text-[10px] text-[#8D8075] pl-5">ボディ感、クリーム感、質感の向上</p>
-                        </div>
-                        <div><span id="wcCaVal" class="text-2xl font-bold text-amber-800">0</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
-                    </div>
-                    <input type="range" id="wcCa" min="0" max="200" step="1" value="0" class="tool-slider tool-slider-amber w-full" oninput="updateWaterCalc()">
-                </div>
-                <!-- KH -->
-                <div>
-                    <div class="flex justify-between items-start mb-3">
-                        <div>
-                            <label class="text-sm font-medium text-[#43342E] flex items-center gap-2 mb-0.5">
-                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Alkalinity (KH)
-                            </label>
-                            <p class="text-[10px] text-[#8D8075] pl-5">酸味の緩和、バッファー効果</p>
-                        </div>
-                        <div><span id="wcKhVal" class="text-2xl font-bold text-blue-800">40</span><span class="text-xs text-[#8D8075] ml-1">ppm</span></div>
-                    </div>
-                    <input type="range" id="wcKh" min="0" max="150" step="1" value="40" class="tool-slider tool-slider-blue w-full" oninput="updateWaterCalc()">
-                </div>
-            </div>
-            
-            <!-- 結果カード -->
-            <div class="bg-[#43342E] text-white p-6 rounded-sm relative overflow-hidden">
-                <h3 class="text-[10px] text-[#a8a29e] font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                    <span class="w-4 h-px bg-[#a8a29e]"></span> Recipe
-                </h3>
-                <div class="space-y-4" id="wcResults">
-                    <!-- JS生成 -->
-                </div>
-                <div class="mt-6 pt-4 border-t border-white/10 text-center flex justify-between items-center text-[10px] text-[#a8a29e]">
-                    <span>TARGET: <span id="wcTargetLabel">1000</span>g</span>
-                    <span>Total GH:<span id="wcGhLabel">68</span> / KH:<span id="wcKhLabel2">40</span></span>
-                </div>
-            </div>
-            
-            <!-- 作成ステップ -->
-            <div class="bg-white p-6 rounded-sm border border-[#E6E2DD]">
-                <h4 class="font-medium text-[#43342E] mb-4 flex items-center gap-2 text-sm serif">
-                    <i data-lucide="coffee" class="w-4 h-4 text-[#8D8075]"></i> 作成ステップ
-                </h4>
-                <div id="wcSteps" class="space-y-3">
-                    <!-- JS生成 -->
-                </div>
-            </div>
-            
-            <!-- 原液レシピボタン -->
-            <button onclick="toggleWcGuide()" class="w-full py-4 bg-white border border-[#E6E2DD] text-[#43342E] rounded-sm flex items-center justify-center gap-2 hover:border-[#43342E] transition-colors">
-                <i data-lucide="info" class="w-4 h-4"></i>
-                <span class="text-sm font-medium">原液のレシピを見る</span>
-            </button>
-            
-            <!-- 原液レシピガイド (トグル) -->
-            <div id="wcGuide" class="hidden space-y-4">
-                <!-- Mg原液 -->
-                <div class="p-5 rounded-sm border border-teal-200 bg-teal-50/30">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-xs font-bold">Mg</span>
-                        <h5 class="text-sm font-bold text-[#43342E]">マグネシウム原液</h5>
-                    </div>
-                    <div class="text-xs text-[#8D8075] space-y-2">
-                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">エプソムソルト</span></div>
-                        <div class="flex justify-between items-baseline border-t border-teal-100 pt-2">
-                            <span>配合</span>
-                            <div class="text-right"><span class="font-bold text-base text-teal-700">2.45g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
-                        </div>
-                    </div>
-                </div>
-                <!-- Ca原液 -->
-                <div class="p-5 rounded-sm border border-amber-200 bg-amber-50/30">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">Ca</span>
-                        <h5 class="text-sm font-bold text-[#43342E]">カルシウム原液</h5>
-                    </div>
-                    <div class="text-xs text-[#8D8075] space-y-2">
-                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">塩化カルシウム(二水和物)</span></div>
-                        <div class="flex justify-between items-baseline border-t border-amber-100 pt-2">
-                            <span>配合</span>
-                            <div class="text-right"><span class="font-bold text-base text-amber-700">1.47g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
-                        </div>
-                        <p class="text-[10px] text-amber-700/60">※ 無水物の場合は1.11gを使用</p>
-                    </div>
-                </div>
-                <!-- KH原液 -->
-                <div class="p-5 rounded-sm border border-blue-200 bg-blue-50/30">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold">KH</span>
-                        <h5 class="text-sm font-bold text-[#43342E]">アルカリ度原液</h5>
-                    </div>
-                    <div class="text-xs text-[#8D8075] space-y-2">
-                        <div class="flex justify-between"><span>用意するもの</span><span class="font-medium text-[#43342E]">重曹 (炭酸水素ナトリウム)</span></div>
-                        <div class="flex justify-between items-baseline border-t border-blue-100 pt-2">
-                            <span>配合</span>
-                            <div class="text-right"><span class="font-bold text-base text-slate-600">1.68g</span><span class="block text-[10px]">を1Lの水に溶かす</span></div>
-                        </div>
-                    </div>
-                </div>
-                <p class="text-[10px] text-[#8D8075] text-center">※ Barista Hustle様の情報を基に計算しています。</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- お役立ちツールモーダル -->
-    <div id="toolsModal"
-        class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <div
-            class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-end">
-            <button onclick="closeToolsModal()" class="p-2 text-gray-500"><i data-lucide="x"
-                    class="w-6 h-6"></i></button>
-        </div>
-        <div class="p-8 container mx-auto max-w-2xl">
-            <p class="text-[11px] tracking-[0.3em] text-[#6B8E23] uppercase font-bold eng-font mb-4 text-center">Useful Tools</p>
-            <h2 class="text-2xl serif font-bold text-[#43342E] mb-3 text-center">お役立ちツール</h2>
-            <p class="text-sm text-[#8D8075] text-center mb-12 leading-relaxed">コーヒーをもっと楽しむための<br>便利なツールをご紹介します。</p>
-
-            <div class="space-y-6 max-w-md mx-auto">
-
-                <!-- Tool 1 -->
-                <button onclick="closeToolsModal(); setTimeout(()=>openWaterCalcModal(), 400);" 
-                    class="block w-full text-left p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
-                            <i data-lucide="droplets" class="w-5 h-5 text-[#6B8E23]"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center justify-between mb-1">
-                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">カスタムウォーター計算</h3>
-                            </div>
-                            <p class="text-xs text-[#8D8075] leading-relaxed">抽出に最適なカスタムウォーターの配合を計算できるツールです。</p>
-                        </div>
-                    </div>
-                </button>
-
-                <!-- Tool 2 -->
-                <button onclick="closeToolsModal(); setTimeout(()=>openPourOverModal(), 400);" 
-                    class="block w-full text-left p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
-                            <i data-lucide="flask-conical" class="w-5 h-5 text-[#6B8E23]"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center justify-between mb-1">
-                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">コーヒー抽出レシピ</h3>
-                            </div>
-                            <p class="text-xs text-[#8D8075] leading-relaxed">ハンドドリップの抽出レシピを組み立てられるツールです。</p>
-                        </div>
-                    </div>
-                </button>
-
-                <!-- Tool 3 -->
-                <a href="https://coffeemapnagano.github.io/coffee-monitor/" target="_blank" rel="noopener noreferrer"
-                    class="block p-6 bg-white border border-[#E6E2DD] hover:border-[#43342E] transition-all group no-underline">
-                    <div class="flex items-start gap-4">
-                        <div class="w-10 h-10 flex-shrink-0 bg-[#F0F5E4] flex items-center justify-center rounded-full">
-                            <i data-lucide="bell-ring" class="w-5 h-5 text-[#6B8E23]"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <div class="flex items-center justify-between mb-1">
-                                <h3 class="serif text-base font-bold text-[#43342E] group-hover:text-[#6B8E23] transition-colors">オンラインストア更新チェック</h3>
-                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-300 group-hover:text-[#43342E] flex-shrink-0"></i>
-                            </div>
-                            <p class="text-xs text-[#8D8075] leading-relaxed">全国のコーヒーショップのオンラインストア更新をチェックできます。</p>
-                        </div>
-                    </div>
-                </a>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- ドリップレシピ計算モーダル -->
-    <div id="pourOverModal" class="fixed inset-0 z-[80] bg-[#FDFCF8] overflow-y-auto translate-y-full slide-over-modal flex flex-col">
-        <!-- ヘッダー -->
-        <div class="sticky top-0 bg-[#FDFCF8]/95 backdrop-blur z-20 border-b border-[#E6E2DD] px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center gap-2">
-                <span class="text-[10px] tracking-widest text-[#8D8075] font-bold">POUR-OVER CALC</span>
-            </div>
-            <div class="flex items-center gap-2">
-                <button onclick="poResetToDefault()" class="text-xs text-[#8D8075] bg-[#F0F5E4] px-3 py-1.5 rounded-full hover:bg-[#E6E2DD] transition-colors font-medium">デフォルトに戻す</button>
-                <button onclick="closePourOverModal()" class="p-2 text-gray-500"><i data-lucide="x" class="w-6 h-6"></i></button>
-            </div>
-        </div>
-        <!-- コンテンツ -->
-        <div class="p-6 container mx-auto max-w-2xl">
-            <div class="text-center mb-8">
-                <h2 class="text-2xl serif font-bold text-[#43342E]">ドリップレシピ計算</h2>
-                <p class="text-xs text-[#8D8075] mt-1">ハンドドリップの抽出レシピを組み立てて、タイマーで管理。</p>
-            </div>
-            <div id="poContent" class="space-y-6">
-                <!-- JS生成 -->
-            </div>
-        </div>
-        <!-- ステップ編集サブモーダル -->
-        <div id="poStepModal" class="hidden fixed inset-0 z-[90] bg-[#2A2522]/60 backdrop-blur-sm flex items-center justify-center p-4">
-            <div class="bg-[#FDFCF8] w-full max-w-sm rounded-sm shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-                <div class="bg-white p-4 border-b border-[#E6E2DD] flex justify-between items-center">
-                    <h3 class="font-bold text-[#43342E] serif">ステップの設定</h3>
-                    <button onclick="poCloseStepModal()" class="p-2 text-[#8D8075] hover:text-[#43342E]"><i data-lucide="x" class="w-5 h-5"></i></button>
-                </div>
-                <div id="poStepModalContent" class="p-6 overflow-y-auto"></div>
-                <div id="poStepModalFooter" class="bg-white p-4 border-t border-[#E6E2DD] flex gap-3"></div>
-            </div>
-        </div>
-    </div>
-
-    <script src="data.js"></script>
-    <script src="app.js"></script>
-    <script src="pourover.js"></script>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="./shops/">店舗一覧</a><a href="./area/">エリア</a><a href="./news/">新着</a><a href="./tools/">ツール</a>
+      <a href="./about/">About</a><a href="./contact/">掲載依頼・お問い合わせ</a><a href="./privacy/">プライバシーポリシー</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 COFFEEMAP NAGANO</span><span>最終更新 2026.11.29</span></div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
-
 </html>

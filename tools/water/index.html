@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com; img-src &#39;self&#39; data:; connect-src &#39;self&#39;; manifest-src &#39;self&#39;; worker-src &#39;self&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;; object-src &#39;none&#39;">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>カスタムウォーター計算 | COFFEEMAP NAGANO</title>
+<meta name="description" content="コーヒー抽出用のカスタムウォーターを、マグネシウム・カルシウム・アルカリ度（KH）の目標値から計算できる無料ツール。">
+<link rel="canonical" href="https://coffeemapnagano.github.io/coffeemapnagano/tools/water/">
+<meta property="og:site_name" content="COFFEEMAP NAGANO">
+<meta property="og:title" content="カスタムウォーター計算 | COFFEEMAP NAGANO">
+<meta property="og:description" content="コーヒー抽出用のカスタムウォーターを、マグネシウム・カルシウム・アルカリ度（KH）の目標値から計算できる無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://coffeemapnagano.github.io/coffeemapnagano/tools/water/">
+<meta property="og:image" content="https://coffeemapnagano.github.io/coffeemapnagano/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="usiyev1Tl8IkzSyeCunyQ0U3LcxUT0opfdeojCezvpk">
+<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Noto+Sans+JP:wght@400;500;700&amp;family=Shippori+Mincho:wght@400;600;700&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/site.css?v=60405fbdd0">
+<script src="../../assets/js/theme.js?v=8eea630bfe"></script>
+<script src="../../assets/js/site.js?v=ddb05e7f48" defer></script>
+<script src="../../assets/js/water.js?v=140d2ec71d" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://coffeemapnagano.github.io/coffeemapnagano/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://coffeemapnagano.github.io/coffeemapnagano/tools/"},{"@type":"ListItem","position":3,"name":"カスタムウォーター計算"}]}</script>
+</head>
+<body data-base="../../">
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../../" aria-label="COFFEEMAP NAGANO トップへ"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="メインメニュー">
+      <a href="../../shops/">店舗一覧</a><a href="../../area/">エリア</a><a href="../../news/">新着</a><a href="../../tools/" aria-current="page">ツール</a><a href="../../about/">About</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn fav-link" href="../../shops/?f=fav" aria-label="お気に入り一覧"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg><span class="fav-count" data-fav-count hidden>0</span></a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="表示テーマを切り替え"><svg class="icon i-moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg><svg class="icon i-sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button>
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><svg class="icon i-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg><svg class="icon i-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<nav class="breadcrumb" aria-label="パンくずリスト"><ol>
+  <li><a href="../../">ホーム</a></li>
+  <li><a href="../../tools/">ツール</a></li><li aria-current="page">カスタムウォーター計算</li>
+</ol></nav>
+<header class="page-head wrap"><p class="eyebrow">Custom Water Calc</p><h1 class="page-title">カスタムウォーター計算</h1><p class="lead">硬度GH（Mg/Ca）とアルカリ度KHを調整して、カスタムウォーターの配合を計算します。</p></header>
+<section class="wrap narrow tool">
+  <div class="presets"><p class="eyebrow">Presets</p><div class="chips" data-wc-presets>
+    <button class="chip" type="button" data-preset="80,0,40" aria-pressed="false">Barista Hustle</button>
+    <button class="chip" type="button" data-preset="24,0,11" aria-pressed="false">Melbourne</button>
+  </div></div>
+  <div class="panel">
+    <div class="field">
+    <div class="field-head"><label for="wcVolume"><span class="dot tone-ink"></span>作成する総量</label><output class="field-value tone-ink" for="wcVolume"><span id="wcVolumeVal">1000</span><small>ml</small></output></div>
+    
+    <input type="range" id="wcVolume" min="100" max="5000" step="10" value="1000" class="range tone-ink" data-wc>
+  </div>
+    <div class="scale"><span>100ml</span><span>2500ml</span><span>5000ml</span></div>
+    <hr>
+    <div class="field">
+    <div class="field-head"><label for="wcMg"><span class="dot tone-teal"></span>Magnesium (Mg)</label><output class="field-value tone-teal" for="wcMg"><span id="wcMgVal">68</span><small>ppm</small></output></div>
+    <p class="field-sub">フルーティーさ、甘さ、酸味の明確化</p>
+    <input type="range" id="wcMg" min="0" max="200" step="1" value="68" class="range tone-teal" data-wc>
+  </div>
+    <div class="field">
+    <div class="field-head"><label for="wcCa"><span class="dot tone-amber"></span>Calcium (Ca)</label><output class="field-value tone-amber" for="wcCa"><span id="wcCaVal">0</span><small>ppm</small></output></div>
+    <p class="field-sub">ボディ感、クリーム感、質感の向上</p>
+    <input type="range" id="wcCa" min="0" max="200" step="1" value="0" class="range tone-amber" data-wc>
+  </div>
+    <div class="field">
+    <div class="field-head"><label for="wcKh"><span class="dot tone-blue"></span>Alkalinity (KH)</label><output class="field-value tone-blue" for="wcKh"><span id="wcKhVal">40</span><small>ppm</small></output></div>
+    <p class="field-sub">酸味の緩和、バッファー効果</p>
+    <input type="range" id="wcKh" min="0" max="150" step="1" value="40" class="range tone-blue" data-wc>
+  </div>
+  </div>
+  <div class="panel dark">
+    <p class="eyebrow light">Recipe</p>
+    <dl class="recipe">
+      <div><dt>Mg Solution<small>硬度成分（マグネシウム原液）</small></dt><dd><span data-out="mg">0</span><small>g</small></dd></div>
+      <div><dt>Ca Solution<small>硬度成分（カルシウム原液）</small></dt><dd><span data-out="ca">0</span><small>g</small></dd></div>
+      <div><dt>KH Solution<small>緩衝成分（アルカリ度原液）</small></dt><dd><span data-out="kh">0</span><small>g</small></dd></div>
+      <div class="total"><dt>Purified Water<small>精製水</small></dt><dd><span data-out="water">0</span><small>g</small></dd></div>
+    </dl>
+    <p class="recipe-foot"><span>TARGET: <span data-out="volume">1000</span>g</span><span>Total GH: <span data-out="gh">68</span> / KH: <span data-out="kh2">40</span></span></p>
+  </div>
+  <div class="panel">
+    <h2 class="panel-title"><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v2" /><path d="M14 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /><path d="M6 2v2" /></svg>作成ステップ</h2>
+    <ol class="steps">
+      <li>ケトルをスケールに乗せ、計測を始める</li>
+      <li>Mg原液 <strong class="tone-teal" data-out="mg">0</strong>g を加える</li>
+      <li>Ca原液 <strong class="tone-amber" data-out="ca">0</strong>g を加える</li>
+      <li>KH原液 <strong class="tone-blue" data-out="kh">0</strong>g を加える</li>
+      <li>総量 <strong data-out="volume">1000</strong>g まで精製水を注ぐ</li>
+    </ol>
+  </div>
+  <details class="panel guide-wrap">
+    <summary><svg class="icon sm" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>原液のレシピを見る</summary>
+    <div class="guide tone-teal"><div class="guide-head"><span class="guide-badge">Mg</span><h3>マグネシウム原液</h3></div>
+    <dl><dt>用意するもの</dt><dd>エプソムソルト</dd><dt>配合</dt><dd><strong>2.45g</strong> を1Lの水に溶かす</dd></dl></div>
+    <div class="guide tone-amber"><div class="guide-head"><span class="guide-badge">Ca</span><h3>カルシウム原液</h3></div>
+    <dl><dt>用意するもの</dt><dd>塩化カルシウム（二水和物）</dd><dt>配合</dt><dd><strong>1.47g</strong> を1Lの水に溶かす</dd></dl><p class="note">※ 無水物の場合は 1.11g を使用</p></div>
+    <div class="guide tone-blue"><div class="guide-head"><span class="guide-badge">KH</span><h3>アルカリ度原液</h3></div>
+    <dl><dt>用意するもの</dt><dd>重曹（炭酸水素ナトリウム）</dd><dt>配合</dt><dd><strong>1.68g</strong> を1Lの水に溶かす</dd></dl></div>
+    <p class="note center">※ Barista Hustle の情報を基に計算しています。</p>
+  </details>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="logo" href="../../"><span class="logo-mark" aria-hidden="true">珈</span><span class="logo-text">COFFEEMAP<small>NAGANO</small></span></a>
+      <p>長野の珈琲と、豊かな時間を繋ぐ。</p>
+      <p class="footer-count">Total 260 Spots Listed</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターメニュー">
+      <a href="../../shops/">店舗一覧</a><a href="../../area/">エリア</a><a href="../../news/">新着</a><a href="../../tools/">ツール</a>
+      <a href="../../about/">About</a><a href="../../contact/">掲載依頼・お問い合わせ</a><a href="../../privacy/">プライバシーポリシー</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom"><span>&copy; 2026 COFFEEMAP NAGANO</span><span>最終更新 2026.11.29</span></div>
+</footer>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+</body>
+</html>

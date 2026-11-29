@@ -627,4 +627,17 @@ write('offline.html', layout('offline.html', {
 write('.nojekyll', '', { sitemap: false });
 write('licenses.txt', `本サイトは以下のオープンソースソフトウェアを含みます。\n\nLucide Icons (https://lucide.dev) — ISC License\nCopyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.\nPermission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n`, { sitemap: false });
 
-console.log(`✅ ビルド完了: ${pages.length} ページ（店舗 ${shops.length} / エリア ${areas.length}）→ dist/  [${BUILD_DATE}]`);
+// GitHub Pages (main ブランチ直下配信) 用に dist/ の生成物をルートへ同期する
+const ROOT_MANAGED_DIRS = ['assets', 'shops', 'area', 'shop', 'news', 'tools', 'about', 'contact', 'privacy'];
+const ROOT_MANAGED_FILES = ['index.html', '404.html', 'offline.html', 'sitemap.xml', 'robots.txt', 'manifest.webmanifest', 'sw.js', '.nojekyll', 'licenses.txt'];
+
+for (const d of ROOT_MANAGED_DIRS) {
+  const dest = path.join(ROOT, d);
+  if (fs.existsSync(dest)) { cleanDir(dest); fs.rmdirSync(dest); }
+  copyDir(path.join(DIST, d), dest);
+}
+for (const f of ROOT_MANAGED_FILES) {
+  fs.copyFileSync(path.join(DIST, f), path.join(ROOT, f));
+}
+
+console.log(`✅ ビルド完了: ${pages.length} ページ（店舗 ${shops.length} / エリア ${areas.length}）→ dist/ ＆ ルート同期済み [${BUILD_DATE}]`);
