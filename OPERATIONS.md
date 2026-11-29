@@ -40,23 +40,27 @@
 
 ## 3. GitHub Pages への本番公開手順
 
-安全のため、AI側からは GitHub への `push`（本番反映）を行っていません。デザインと動作をご確認のうえ、以下の手順で公開できます。
+`npm run build` を実行すると、`dist/` と同時にリポジトリ直下（`index.html`, `shops/`, `shop/`, `area/`, `tools/`, `assets/` 等）へ全281ページが自動同期されます。現在の GitHub Pages 設定（`main` ブランチ直下からの配信）のままで、GitHub の設定画面を変更せずに即座に公開されます。
 
-### 初回のみの設定（GitHub リポジトリ画面）
-1. GitHub で `coffeemapnagano/coffeemapnagano` リポジトリを開きます。
-2. **Settings** → 左メニュー **Pages** を開きます。
-3. **Build and deployment** の **Source** を `Deploy from a branch` から **`GitHub Actions`** に変更します。
+### 公開コマンド（初回・アカウント切替が必要な場合）
+PC の Windows 資格情報マネージャーに別アカウント（`ideaavailable`）が記憶されている場合は、以下のコマンドで `coffeemapnagano` アカウントを指定してプッシュしてください（ブラウザの GitHub ログイン画面が開きます）。
 
-### リモート接続と公開コマンド
 ```powershell
-# 初回のみリモート登録（未設定の場合）
-git remote add origin https://github.com/coffeemapnagano/coffeemapnagano.git
-
-# 変更をGitHubへ送信（自動で検証・ビルド・公開が走ります）
-git push -u origin main
+git config credential.https://github.com.username coffeemapnagano
+git push -u origin main --tags
 ```
 
-> **補足**：旧サイトのURL形式（`#shop-123`）でブックマークやSNS共有されていたリンクも、自動的に新しい個別ページ（`/shop/123/`）へ転送されます。
+2回目以降は、管理ツール（`npm run admin`）で「サイトを再ビルド」を押したあと、以下だけで公開されます。
+
+```powershell
+git add -A
+git commit -m "店舗情報を更新"
+git push
+```
+
+> **補足**：
+> - 旧サイトのURL形式（`#shop-123`）でブックマークやSNS共有されていたリンクも、自動的に新しい個別ページ（`/shop/123/`）へ転送されます。
+> - リニューアル前の状態は Git タグ `v1-legacy` として保存してあるため、いつでも復元可能です。
 
 ---
 
