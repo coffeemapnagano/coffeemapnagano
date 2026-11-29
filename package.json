@@ -1,0 +1,18 @@
+{
+  "name": "coffeemap-nagano",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COFFEEMAP NAGANO — 長野県内のスペシャルティコーヒー＆自家焙煎カフェ案内板（npm依存ゼロ）",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "media": "node scripts/generate-media.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "admin": "node scripts/admin.mjs",
+    "check:links": "node scripts/check-links.mjs"
+  }
+}
