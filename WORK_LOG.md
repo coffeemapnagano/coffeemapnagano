@@ -6,7 +6,7 @@
 
 ## ▶ 再開ポイント（常に最新に更新すること）
 
-**最終更新：2026-11-29 22:34（本番公開完了・本番URLでの動作＆セキュリティ検証済み）**
+**最終更新：2026-12-06 09:10（スマートフォンUI全面最適化・両サイト本番公開＆検証完了）**
 
 ### 前提（確定事項）
 - 公開URL：https://coffeemapnagano.github.io/coffeemapnagano/ （GitHub: coffeemapnagano/coffeemapnagano, main）
@@ -223,4 +223,28 @@ coffeemapnagano/
 - Tailwind CDN / React UMD / Babel Standalone（約3MB）を全廃し、高速な標準DOM描画＋お気に入り機能＋地方別都道府県/EC種別絞り込みを実装
 - `.github/workflows/check-updates.yml` に `git pull --rebase` を追加して日次自動更新との競合を防止
 - 詳細ログ：`..\coffee-monitor\WORK_LOG.md`
+
+---
+
+## [2026-12-06] スマートフォン・小型端末向けUI/UX最適化（両サイト共通・本番公開）
+
+### 実機相当診断（幅360px / 375px）で特定・解消した課題
+1. **親指操作向け「スマホ下部固定タブバー（Mobile Dock）」を両サイトに新設**
+   - `COFFEEMAP NAGANO`：`ホーム` / `店舗一覧` / `エリア` / `ツール` / `お気に入り`（件数バッジ・現在地ハイライト・iPhone セーフエリア `env(safe-area-inset-bottom)` 対応）
+   - `COFFEE MONITOR`：`本日の更新` / `全店舗` / `長野県` / `お気に入り` / `長野マップ`
+2. **iOS Safari の入力欄タップ時自動ズーム防止**
+   - スマホ表示時の全 `<input>` / `<select>` / `<textarea>` の文字サイズを `16px` に統一
+3. **文字折り返し・見切れ・縦スクロール量の改善**
+   - `word-break: auto-phrase` と `text-wrap: balance / pretty` により、見出し末尾の1文字落ち（例：`ドリップレシピ＆タイマ` / `ー`、`オンラインスト` / `ア`）を解消
+   - エリアタイルマップの小画面での英字見切れを解消し、エリア索引リストをコンパクトな2列グリッド化
+   - `COFFEE MONITOR` ヘッダーロゴの4行折り返しを解消し、統計表示を2×2グリッド化、切替タブを全幅セグメント化
+   - 絞り込みチップ・市町村チップを横スワイプ可能な1行レール化し、ファーストビューから店舗カードが見える高さに圧縮
+   - 店舗詳細ページの「お気に入り・行った・シェア」ボタンを横1列の3等分グリッドに整列
+4. **タッチ操作性の改善**
+   - 抽出ツールのスライダーつまみを大径（24px）化、カードのお気に入りボタンを 40×40px に拡大
+   - タッチ端末でのホバー残り防止（`@media (hover: none)`）とタップ時の押し込みフィードバック（`:active`）を追加
+   - Windows OneDrive 環境での `fs.copyFileSync` エラー（`errno -4094`）を `readFileSync` + `writeFileSync` に置き換えて解消
+
+### 検証結果
+- 幅360px（小型Android）・375px（iPhone）・1440px（PC回帰確認）にて全14項目合格（横はみ出しゼロ・入力欄16px以上・JS例外ゼロ・CSP違反ゼロ）
 

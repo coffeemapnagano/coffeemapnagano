@@ -465,7 +465,7 @@ body.menu-open .menu-btn .i-close { display: block; }
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: 0.06em;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease;
 }
 .btn:hover {
   transform: translateY(-1px);
@@ -1747,6 +1747,77 @@ body.menu-open .menu-btn .i-close { display: block; }
   transform: translate(-50%, 0);
 }
 
+/* ───Header / Hover / Mobile Ergonomics Upgrade ────── */
+h1, h2, h3, .lead, .note {
+  word-break: auto-phrase;
+}
+h1, h2, .page-title, .hero-title, .section-head h2 {
+  text-wrap: balance;
+}
+p, .lead {
+  text-wrap: pretty;
+}
+
+/* Hover transforms only on pointer devices (prevents sticky hover on smartphones) */
+@media (hover: none) {
+  .card:hover,
+  .tile:hover,
+  .btn:hover,
+  .btn-line:hover,
+  .tool-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.btn:active,
+.btn-line:active,
+.tile:active,
+.card:active,
+.chip:active,
+.pill:active,
+.po-step:active {
+  transform: scale(0.985);
+}
+
+/* Larger touch-friendly range slider thumb */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg-soft);
+  touch-action: pan-y;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--bg-elev);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.range.tone-teal::-webkit-slider-thumb  { background: var(--teal); }
+.range.tone-amber::-webkit-slider-thumb { background: var(--amber); }
+.range.tone-blue::-webkit-slider-thumb  { background: var(--blue); }
+.range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 2px solid var(--bg-elev);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Mobile Bottom Dock (hidden on desktop/tablet) */
+.mobile-dock {
+  display: none;
+}
+
 /* ─── Responsive Breakpoints ─────────────────────────── */
 @media (max-width: 960px) {
   .area-layout,
@@ -1760,60 +1831,411 @@ body.menu-open .menu-btn .i-close { display: block; }
 }
 
 @media (max-width: 720px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  }
+  .wrap,
+  .narrow,
+  .breadcrumb {
+    width: calc(100% - 32px);
+  }
   .pc,
   .tate {
     display: none;
   }
+
+  /* Safe-area aware compact header */
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .header-inner {
+    min-height: 58px;
+    gap: 10px;
+  }
+  .logo {
+    gap: 9px;
+  }
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
+  }
+  .logo-text {
+    font-size: 16.5px;
+    letter-spacing: 0.14em;
+  }
+  .logo-text small {
+    font-size: 8.5px;
+    letter-spacing: 0.24em;
+  }
+  .header-actions .fav-link {
+    display: none; /* 下部タブバーに常設するためヘッダー側をすっきり整理 */
+  }
+
   .menu-btn {
     display: inline-grid;
   }
   .site-nav {
     position: fixed;
-    top: 69px;
+    top: calc(59px + env(safe-area-inset-top, 0px));
     left: 0;
     right: 0;
     background: var(--bg-elev);
     border-bottom: 1px solid var(--line);
-    padding: 16px 20px 22px;
+    padding: 12px 20px 20px;
     flex-direction: column;
     align-items: stretch;
-    gap: 4px;
+    gap: 2px;
     box-shadow: var(--shadow-md);
     display: none;
+    max-height: calc(100dvh - 130px);
+    overflow-y: auto;
   }
   body.menu-open .site-nav {
     display: flex;
   }
   .site-nav a {
-    padding: 12px 6px;
-    font-size: 16px;
+    padding: 13px 6px;
+    font-size: 15.5px;
     border-bottom: 1px solid var(--line);
   }
+
+  /* Prevent iOS Safari auto-zoom on focus (must be >= 16px) */
+  input,
+  select,
+  textarea,
+  .search input,
+  .filter-search input,
+  .select select,
+  .input {
+    font-size: 16px;
+  }
+
+  /* Hero & Stats */
   .hero {
     grid-template-columns: 1fr;
-    padding: 40px 0 42px;
+    padding: 28px 0 34px;
+  }
+  .hero-title {
+    font-size: clamp(32px, 9.2vw, 42px);
+    margin-top: 10px;
+  }
+  .lead {
+    font-size: 14px;
+    line-height: 1.85;
+    margin-top: 10px;
+  }
+  .search {
+    margin-top: 22px;
+    max-width: none;
+  }
+  .search input {
+    padding: 12px 14px;
+  }
+  .search button {
+    padding: 0 18px;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin-top: 12px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    padding: 13px 16px;
   }
   .stats {
-    gap: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .stats dt {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
   .stats dd {
-    font-size: 32px;
+    font-size: 26px;
   }
-  .area-index,
-  .grid,
-  .filter-row {
-    grid-template-columns: 1fr;
+
+  /* Page Headings */
+  .page-head {
+    padding: 24px 0 18px;
+  }
+  .page-title {
+    font-size: clamp(23px, 6.4vw, 32px);
   }
   .section {
-    padding: 46px 0;
+    padding: 38px 0;
+  }
+  .section-head {
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .section-head h2 {
+    font-size: 20px;
+  }
+  .more {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 12.5px;
+  }
+
+  /* Area Tile Map & Compact 2-column Area Index */
+  .area-layout {
+    gap: 24px;
   }
   .tilemap {
-    grid-template-rows: repeat(4, minmax(78px, 1fr));
-    padding: 12px;
-    gap: 8px;
+    grid-template-rows: repeat(4, minmax(74px, 1fr));
+    padding: 10px;
+    gap: 7px;
+    border-radius: var(--radius);
+  }
+  .tile {
+    padding: 10px 10px 9px;
+    border-radius: 9px;
+  }
+  .tile-name {
+    font-size: 13px;
+  }
+  .tile-en {
+    display: none; /* 小画面での英字見切れ・2行折り返しを防止し視認性を向上 */
   }
   .tile-count {
     font-size: 22px;
+    margin-top: 4px;
+  }
+  .area-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+  }
+  .area-index li:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .area-index li a {
+    grid-template-columns: 22px 1fr auto;
+    padding: 11px 2px;
+  }
+  .area-index .no {
+    font-size: 11.5px;
+  }
+  .area-index .nm {
+    font-size: 13.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .area-index .ct {
+    font-size: 11px;
+  }
+
+  /* Cards & 44px Touch Targets */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .card {
+    padding: 16px 16px 12px;
+  }
+  .card-title {
+    font-size: 17.5px;
+  }
+  .card-foot {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+  .fav-btn {
+    width: 40px;
+    height: 40px;
+    margin: -6px -6px -6px 0;
+  }
+
+  /* Compact Filters + Horizontal Swipeable Chip Rail */
+  .filters {
+    padding: 14px;
+    gap: 10px;
+    border-radius: var(--radius);
+  }
+  .filter-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .filter-row .select:last-child {
+    grid-column: span 2;
+  }
+  .select select {
+    padding: 9px 10px;
+  }
+  .filters .chips,
+  .city-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -14px;
+    padding: 2px 14px 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .city-chips {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    margin-bottom: 18px;
+  }
+  .filters .chips::-webkit-scrollbar,
+  .city-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .filters .chip,
+  .city-chips .chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 13px;
+  }
+
+  /* Shop Detail Page */
+  .shop {
+    padding: 18px 0 38px;
+  }
+  .shop-head {
+    padding-bottom: 20px;
+  }
+  .shop-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .shop-tools .pill {
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .shop-body {
+    margin-top: 22px;
+    gap: 28px;
+  }
+  .btn-line {
+    padding: 15px 16px;
+  }
+  .shop-info {
+    grid-template-columns: 88px 1fr;
+  }
+
+  /* Tools (Water & Pour-Over) */
+  .panel {
+    padding: 18px;
+    border-radius: var(--radius);
+  }
+  .field-value {
+    font-size: 26px;
+  }
+  .recipe dd {
+    font-size: 28px;
+  }
+  .po-step {
+    padding: 14px;
+    align-items: flex-start;
+  }
+  .po-step-meta {
+    font-size: 12px;
+  }
+  .po-ring {
+    width: 216px;
+    height: 216px;
+  }
+  .po-controls .btn {
+    padding: 13px 14px;
+  }
+
+  /* Dialog as Mobile Bottom Sheet */
+  .dialog {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-bottom: 0;
+  }
+  .dialog-foot {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Mobile Bottom Navigation Bar */
+  .mobile-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 95;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--bg-tint);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .dock-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 4px 2px;
+    color: var(--sub);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 8px;
+    transition: color 0.18s ease;
+  }
+  .dock-item .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .dock-item[aria-current="page"] {
+    color: var(--accent);
+  }
+  .dock-icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+  }
+  .dock-badge {
+    position: absolute;
+    top: -5px;
+    right: -9px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3.5px;
+    border-radius: 99px;
+    background: var(--fav);
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 15px;
+    text-align: center;
+  }
+
+  /* Toast sits cleanly above the bottom dock */
+  .toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 14px;
+  }
+  .area-index {
+    grid-template-columns: 1fr;
   }
 }
 

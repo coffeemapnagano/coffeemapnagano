@@ -102,6 +102,20 @@
     if (countEl) countEl.textContent = String(shown);
     if (emptyEl) emptyEl.hidden = shown > 0;
     writeQueryParams();
+
+    var favOnly = flags.has('fav') && flags.size === 1 && !area && !city && !q;
+    document.querySelectorAll('.mobile-dock .dock-item').forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var isFavTab = href.indexOf('f=fav') !== -1;
+      var isShopsTab = href.indexOf('shops/') !== -1 && !isFavTab;
+      if (isFavTab) {
+        if (favOnly) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      } else if (isShopsTab) {
+        if (!favOnly) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      }
+    });
   }
 
   qInput.addEventListener('input', apply);

@@ -73,7 +73,7 @@ function copyDir(from, to) {
   for (const ent of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, ent.name), b = path.join(to, ent.name);
     if (ent.isDirectory()) copyDir(a, b);
-    else fs.copyFileSync(a, b);
+    else fs.writeFileSync(b, fs.readFileSync(a));
   }
 }
 copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
@@ -102,6 +102,14 @@ function layout(rel, { title, description, body, current = '', ld = [], scripts 
   const url = SITE_URL + rel.replace(/index\.html$/, '');
   const fullTitle = rel === 'index.html' ? `${config.siteName} | ${config.tagline}` : `${title} | ${config.siteName}`;
   const nav = [['shops', '店舗一覧', 'shops/'], ['areas', 'エリア', 'area/'], ['news', '新着', 'news/'], ['tools', 'ツール', 'tools/'], ['about', 'About', 'about/']];
+  const mnav = [
+    ['home', 'ホーム', '', 'house'],
+    ['shops', '店舗一覧', 'shops/', 'store'],
+    ['areas', 'エリア', 'area/', 'map-pin'],
+    ['tools', 'ツール', 'tools/', 'wrench'],
+    ['fav', 'お気に入り', 'shops/?f=fav', 'heart'],
+  ];
+  const activeKey = current || (rel === 'index.html' ? 'home' : '');
   return '<!DOCTYPE html>\n' + html`<html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -166,6 +174,12 @@ ${body}
   </div>
   <div class="wrap footer-bottom"><span>&copy; ${YEAR} ${config.siteName}</span><span>最終更新 ${fmtDate(BUILD_DATE)}</span></div>
 </footer>
+<nav class="mobile-dock" aria-label="スマートフォン下部メニュー">
+  ${mnav.map(([key, label, href, ic]) => html`<a class="dock-item" href="${base}${href}"${activeKey === key ? raw(' aria-current="page"') : ''}>
+    <span class="dock-icon">${icon(ic, 'icon')}${key === 'fav' ? html`<span class="dock-badge" data-fav-count hidden>0</span>` : ''}</span>
+    <span class="dock-label">${label}</span>
+  </a>`)}
+</nav>
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 </body>
 </html>
@@ -637,7 +651,7 @@ for (const d of ROOT_MANAGED_DIRS) {
   copyDir(path.join(DIST, d), dest);
 }
 for (const f of ROOT_MANAGED_FILES) {
-  fs.copyFileSync(path.join(DIST, f), path.join(ROOT, f));
+  fs.writeFileSync(path.join(ROOT, f), fs.readFileSync(path.join(DIST, f)));
 }
 
 console.log(`✅ ビルド完了: ${pages.length} ページ（店舗 ${shops.length} / エリア ${areas.length}）→ dist/ ＆ ルート同期済み [${BUILD_DATE}]`);
