@@ -232,7 +232,6 @@ const randomIds = shops.map((s) => s.id).join(',');
 // ─── トップページ ─────────────────────────────────────
 {
   const rel = 'index.html', base = './';
-  const latest = newestShops.slice(0, 6);
   const body = html`
 <section class="hero wrap">
   <div class="hero-text">
@@ -266,11 +265,6 @@ const randomIds = shops.map((s) => s.id).join(',');
       ${areas.map((a, i) => html`<li><a href="area/${a.slug}/"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="nm">${a.name}</span><span class="ct">${shopsInArea(a).length} 店</span></a></li>`)}
     </ol>
   </div>
-</section>
-
-<section class="section wrap" aria-labelledby="latest-h">
-  <header class="section-head"><h2 id="latest-h">最近掲載したお店</h2><a class="more" href="shops/?sort=new">すべて見る ${icon('arrow-right', 'icon sm')}</a></header>
-  <div class="grid">${latest.map((s) => card(s, base))}</div>
 </section>
 
 <section class="section wrap split" aria-labelledby="tools-h">
@@ -429,21 +423,16 @@ ${related.length ? html`<section class="section wrap">
   }), { lastmod: s.updatedAt || s.addedAt });
 }
 
-// ─── 新着・お知らせ ───────────────────────────────────
+// ─── お知らせ ─────────────────────────────────────────
 {
   const rel = 'news/index.html', base = '../';
-  const dated = newestShops.filter((s) => s.addedAt).slice(0, 30);
   const body = html`
-${crumbs(base, [['新着・お知らせ', null]])}
-${pageHead('News', '新着・お知らせ', 'サイトの更新情報と、新しく掲載したお店のお知らせです。')}
+${crumbs(base, [['お知らせ', null]])}
+${pageHead('News', 'お知らせ', 'サイトの更新情報・お知らせです。')}
 <section class="wrap narrow">
   <ul class="news-list large">${news.map((n) => html`<li><time datetime="${n.date}">${fmtDate(n.date)}</time><div><strong>${n.title}</strong>${n.body ? html`<p>${n.body}</p>` : ''}</div></li>`)}</ul>
-</section>
-<section class="section wrap">
-  <header class="section-head"><h2>${dated.length ? '新しく掲載したお店' : '最近掲載したお店'}</h2><a class="more" href="${base}shops/?sort=new">すべて見る ${icon('arrow-right', 'icon sm')}</a></header>
-  <div class="grid">${(dated.length ? dated : newestShops.slice(0, 9)).map((s) => card(s, base))}</div>
 </section>`;
-  write(rel, layout(rel, { title: '新着・お知らせ', current: 'news', body, description: 'COFFEEMAP NAGANO の更新情報と、新しく掲載した長野県内のコーヒーショップのお知らせ。', ld: [crumbsLd([['新着・お知らせ', null]])] }), { lastmod: news[0]?.date || BUILD_DATE });
+  write(rel, layout(rel, { title: 'お知らせ', current: 'news', body, description: 'COFFEEMAP NAGANO の更新情報とお知らせ。', ld: [crumbsLd([['お知らせ', null]])] }), { lastmod: news[0]?.date || BUILD_DATE });
 }
 
 // ─── ツール ───────────────────────────────────────────
