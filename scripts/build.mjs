@@ -234,22 +234,10 @@ const randomIds = shops.map((s) => s.id).join(',');
   const rel = 'index.html', base = './';
   const body = html`
 <section class="hero wrap">
-  <div class="hero-folio">
-    <div class="hero-space">
-      <p class="eyebrow">Nagano Prefecture — Specialty Coffee Index</p>
-    </div>
-    <aside class="hero-passage" aria-hidden="true">
-      味わいに絶対の正解はない。だからこそ一人の感覚に委ねられた静かな自由がある。その日、その土地の水と空気のなかで出会った一杯の記憶を、未来の自分のための栞としてここに留める。
-    </aside>
-    <div class="hero-anchor">
-      <h1 class="hero-title">Nagano Coffee</h1>
-      <p class="hero-ja">長野の珈琲と、出会う。</p>
-    </div>
-  </div>
-  <div class="hero-visual" aria-hidden="true">
-    <span class="hero-sage-bar"></span>
-    <img class="hero-band" src="assets/monochrome-band.svg" alt="" width="1200" height="180">
-    <span class="hero-page-no">${shops.length}</span>
+  <div class="hero-head">
+    <p class="eyebrow">Nagano Specialty Coffee Directory</p>
+    <h1 class="hero-title">長野で、珈琲を。</h1>
+    <p class="hero-lead">県内10エリアの自家焙煎店・ロースタリー・喫茶を網羅した、静かな案内板。</p>
   </div>
   <div class="hero-controls">
     <form class="search" action="shops/" method="get" role="search">
@@ -261,13 +249,13 @@ const randomIds = shops.map((s) => s.id).join(',');
       <button class="btn" type="button" data-random="${randomIds}">${icon('shuffle', 'icon sm')}<span>ランダムに出会う</span></button>
       ${ext(config.googleMyMapsUrl, 'Google Map', 'map', 'btn btn-ghost')}
     </div>
-    <dl class="stats">
-      <div><dt>Spots</dt><dd>${shops.length}</dd></div>
-      <div><dt>Areas</dt><dd>${physicalAreas.length}</dd></div>
-      <div><dt>Cities</dt><dd>${citiesWithShops.size}</dd></div>
-      <div><dt>Online</dt><dd>${shopsInArea(onlineArea).length}</dd></div>
-    </dl>
   </div>
+  <dl class="stats">
+    <div><dt>Spots</dt><dd>${shops.length}</dd></div>
+    <div><dt>Areas</dt><dd>${physicalAreas.length}</dd></div>
+    <div><dt>Cities</dt><dd>${citiesWithShops.size}</dd></div>
+    <div><dt>Online / Event</dt><dd>${shopsInArea(onlineArea).length}</dd></div>
+  </dl>
 </section>
 
 <section class="section wrap" id="areas" aria-labelledby="areas-h">

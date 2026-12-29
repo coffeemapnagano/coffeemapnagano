@@ -1,5 +1,4 @@
 // 無彩色ミニマルデザインの OGP画像 (1200x630) と PWA / Apple Touch アイコン PNG を生成
-// 実行: node scripts/generate-media.mjs
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { mkdtempSync } from 'node:fs';
@@ -16,40 +15,37 @@ const EDGE_CANDIDATES = [
 const BROWSER = EDGE_CANDIDATES.find((p) => fs.existsSync(p));
 if (!BROWSER) throw new Error('Edge または Chrome が見つかりません');
 
-const { shops } = loadAll();
+const { shops, areas } = loadAll();
 const openCount = shops.filter((s) => s.status === 'open').length;
+const areaCount = areas.filter((a) => a.slug !== 'online').length;
 const assetsDir = path.join(ROOT, 'src/assets');
-const bandSvg = fs.readFileSync(path.join(assetsDir, 'monochrome-band.svg'), 'utf8');
-const bandDataUri = 'data:image/svg+xml;base64,' + Buffer.from(bandSvg).toString('base64');
 const tmp = mkdtempSync(path.join(tmpdir(), 'cm-media-'));
 
 const ogHtml = `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+JP:wght@400&family=Shippori+Mincho:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{width:1200px;height:630px;background:#FFFFFF;color:#121212;padding:56px 72px 36px;display:flex;flex-direction:column;justify-content:space-between}
-.top{display:grid;grid-template-columns:1fr auto;flex:1;padding-bottom:22px}
-.left{display:flex;flex-direction:column;justify-content:space-between}
-.eyebrow{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:#767676}
-.title{font-family:'Cormorant Garamond',serif;font-size:74px;font-weight:400;line-height:1.05;letter-spacing:.01em}
-.sub{font-family:'Shippori Mincho',serif;font-size:18px;letter-spacing:.24em;color:#767676;margin-top:12px}
-.tate{writing-mode:vertical-rl;font-family:'Shippori Mincho',serif;font-size:13.5px;line-height:2.15;letter-spacing:.18em;color:#3B3B3B;height:330px}
-.vis{position:relative;padding-top:16px}
-.sage{position:absolute;top:0;left:0;width:236px;height:26px;background:#98A89D}
-.band{width:100%;height:142px;object-fit:cover;display:block}
-.folio{font-family:'Cormorant Garamond',serif;font-size:17px;text-align:right;margin-top:10px;color:#3B3B3B;letter-spacing:.08em}
+body{width:1200px;height:630px;background:#FFFFFF;color:#121212;padding:56px}
+.frame{width:100%;height:100%;border:1px solid #121212;padding:56px 68px;display:flex;flex-direction:column;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.mark{width:44px;height:44px;border:1px solid #121212;display:grid;place-items:center;font-family:'Shippori Mincho',serif;font-size:20px;font-weight:600}
+.btxt{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.24em}
+.btxt small{display:block;font-size:10.5px;letter-spacing:.36em;color:#767676;font-weight:400;margin-top:2px}
+.eyebrow{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.28em;text-transform:uppercase;color:#767676;margin-bottom:16px}
+h1{font-family:'Shippori Mincho',serif;font-size:64px;font-weight:400;line-height:1.25;letter-spacing:.08em}
+.lead{font-family:'Noto Sans JP',sans-serif;font-size:16px;color:#767676;margin-top:18px;letter-spacing:.06em}
+.meta{display:flex;gap:44px;align-items:baseline;border-top:1px solid #E6E6E6;padding-top:24px}
+.meta b{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;margin-right:10px}
+.meta span{font-family:'Cormorant Garamond',serif;font-size:13px;color:#767676;letter-spacing:.22em;text-transform:uppercase}
 </style></head><body>
-<div class="top">
-  <div class="left">
-    <p class="eyebrow">COFFEEMAP NAGANO — Specialty Coffee Index</p>
-    <div><h1 class="title">Nagano Coffee</h1><p class="sub">長野の珈琲と、出会う。</p></div>
+<div class="frame">
+  <div class="brand"><div class="mark">珈</div><div class="btxt">COFFEEMAP<small>NAGANO</small></div></div>
+  <div>
+    <p class="eyebrow">Nagano Specialty Coffee Directory</p>
+    <h1>長野で、珈琲を。</h1>
+    <p class="lead">県内10エリアの自家焙煎店・ロースタリー・喫茶を探す案内板</p>
   </div>
-  <div class="tate">味わいに絶対の正解はない。だからこそ一人の感覚に委ねられた静かな自由がある。信州の水と空気のなかで出会った一杯の栞。</div>
-</div>
-<div class="vis">
-  <div class="sage"></div>
-  <img class="band" src="${bandDataUri}" alt="">
-  <div class="folio">${openCount}</div>
+  <div class="meta"><div><b>${openCount}</b><span>Spots</span></div><div><b>${areaCount}</b><span>Areas</span></div></div>
 </div>
 </body></html>`;
 
@@ -101,7 +97,7 @@ for (const job of jobs) {
   fs.writeFileSync(htmlPath, job.html);
   await send('Emulation.setDeviceMetricsOverride', { width: job.w, height: job.h, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: pathToFileURL(htmlPath).href });
-  await new Promise((r) => setTimeout(r, 1800));
+  await new Promise((r) => setTimeout(r, 1600));
   const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width: job.w, height: job.h, scale: 1 } });
   const outPath = path.join(assetsDir, job.file);
   fs.writeFileSync(outPath, Buffer.from(shot.result.data, 'base64'));

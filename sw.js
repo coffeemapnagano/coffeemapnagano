@@ -1,6 +1,6 @@
 // COFFEEMAP NAGANO Service Worker（オフライン対応・自動キャッシュ更新）
-const CACHE_NAME = 'coffeemap-f82d66bb5d';
-const PRECACHE = ["./","shops/","offline.html","assets/css/site.css?v=33378fe8d7","assets/js/theme.js?v=8eea630bfe","assets/js/site.js?v=ddb05e7f48","assets/js/shops.js?v=6137d425be","assets/js/water.js?v=140d2ec71d","assets/js/pourover.js?v=69bf5c54a5","assets/favicon.svg"];
+const CACHE_NAME = 'coffeemap-242444c567';
+const PRECACHE = ["./","shops/","offline.html","assets/css/site.css?v=8061e77423","assets/js/theme.js?v=8eea630bfe","assets/js/site.js?v=ddb05e7f48","assets/js/shops.js?v=6137d425be","assets/js/water.js?v=140d2ec71d","assets/js/pourover.js?v=69bf5c54a5","assets/favicon.svg"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
