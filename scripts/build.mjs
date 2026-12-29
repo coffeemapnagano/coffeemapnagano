@@ -128,8 +128,8 @@ ${noindex ? raw('<meta name="robots" content="noindex">') : html`<link rel="cano
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="${config.googleSiteVerification}">
-<meta name="theme-color" content="#F6F2EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1B1613" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F0F0F" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
 <link rel="manifest" href="${base}manifest.webmanifest">
@@ -234,27 +234,40 @@ const randomIds = shops.map((s) => s.id).join(',');
   const rel = 'index.html', base = './';
   const body = html`
 <section class="hero wrap">
-  <div class="hero-text">
-    <p class="eyebrow">Discover your cup — Nagano</p>
-    <h1 class="hero-title">長野の珈琲と、<br>出会う。</h1>
-    <p class="lead">信州に点在するロースタリー、喫茶、コーヒースタンド。<br class="pc">エリアや気分から、次の一杯を探せる案内板です。</p>
+  <div class="hero-folio">
+    <div class="hero-space">
+      <p class="eyebrow">Nagano Prefecture — Specialty Coffee Index</p>
+    </div>
+    <aside class="hero-passage" aria-hidden="true">
+      味わいに絶対の正解はない。だからこそ一人の感覚に委ねられた静かな自由がある。その日、その土地の水と空気のなかで出会った一杯の記憶を、未来の自分のための栞としてここに留める。
+    </aside>
+    <div class="hero-anchor">
+      <h1 class="hero-title">Nagano Coffee</h1>
+      <p class="hero-ja">長野の珈琲と、出会う。</p>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <span class="hero-sage-bar"></span>
+    <img class="hero-band" src="assets/monochrome-band.svg" alt="" width="1200" height="180">
+    <span class="hero-page-no">${shops.length}</span>
+  </div>
+  <div class="hero-controls">
     <form class="search" action="shops/" method="get" role="search">
       <label class="sr-only" for="hero-q">店名・市町村で探す</label>
       <input id="hero-q" name="q" type="search" placeholder="店名・市町村で探す" autocomplete="off" enterkeyhint="search">
-      <button type="submit">${icon('search')}<span>探す</span></button>
+      <button type="submit">${icon('search', 'icon sm')}<span>検索</span></button>
     </form>
     <div class="hero-actions">
-      <button class="btn" type="button" data-random="${randomIds}">${icon('shuffle')}<span>ランダムに出会う</span></button>
-      ${ext(config.googleMyMapsUrl, 'Googleマップで全店舗を見る', 'map', 'btn btn-ghost')}
+      <button class="btn" type="button" data-random="${randomIds}">${icon('shuffle', 'icon sm')}<span>ランダムに出会う</span></button>
+      ${ext(config.googleMyMapsUrl, 'Google Map', 'map', 'btn btn-ghost')}
     </div>
     <dl class="stats">
-      <div><dt>掲載店</dt><dd>${shops.length}</dd></div>
-      <div><dt>エリア</dt><dd>${physicalAreas.length}</dd></div>
-      <div><dt>市町村</dt><dd>${citiesWithShops.size}</dd></div>
-      <div><dt>オンライン・イベント</dt><dd>${shopsInArea(onlineArea).length}</dd></div>
+      <div><dt>Spots</dt><dd>${shops.length}</dd></div>
+      <div><dt>Areas</dt><dd>${physicalAreas.length}</dd></div>
+      <div><dt>Cities</dt><dd>${citiesWithShops.size}</dd></div>
+      <div><dt>Online</dt><dd>${shopsInArea(onlineArea).length}</dd></div>
     </dl>
   </div>
-  <p class="tate" aria-hidden="true">山と水と、一杯の珈琲</p>
 </section>
 
 <section class="section wrap" id="areas" aria-labelledby="areas-h">
@@ -612,7 +625,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`, { sitemap: false });
 write('manifest.webmanifest', JSON.stringify({
   name: config.siteName, short_name: 'COFFEEMAP', description: config.description, lang: 'ja',
-  start_url: './', scope: './', display: 'standalone', background_color: '#F6F2EA', theme_color: config.themeColor,
+  start_url: './', scope: './', display: 'standalone', background_color: '#FFFFFF', theme_color: config.themeColor,
   icons: [
     { src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' },
     { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' },
